@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamad Hammoudeh · IT Support → Security</title>
+<meta name="description" content="Portfolio of Mohamad Hammoudeh: IT support analyst growing into security operations.">
+<style>
+:root{--ink:#13293D;--paper:#F5F7FA;--card:#fff;--accent:#1D62A0;--muted:#5b6b7a;--line:#dbe3ea;--ok:#1f7a4d;--wip:#9a5b00}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+a{color:var(--accent)}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;background:rgba(245,247,250,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px;gap:16px}
+nav .name{font-weight:800;text-decoration:none;color:var(--ink)}nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px}nav .links a:hover{color:var(--accent)}
+.hero{padding:72px 20px 40px}.eyebrow{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--accent)}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:.25em 0 .3em}.lede{font-size:19px;color:var(--muted);max-width:640px}
+.btns{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}.btn{padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff}.btn.ghost{border:1px solid var(--line);background:#fff;color:var(--ink)}
+section{padding:48px 0;border-top:1px solid var(--line)}h2{font-size:30px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column}
+.card h3{margin:6px 0}.card p{margin:.4em 0;color:#2c3e50}.card .links{margin-top:auto;padding-top:12px;display:flex;gap:14px;flex-wrap:wrap;font-weight:600}
+.status{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;width:max-content}
+.status.ok{background:#e1f3ea;color:var(--ok)}.status.wip{background:#fff1dc;color:var(--wip)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}th{background:#eef3f7}
+ul.tight{margin:.3em 0;padding-left:20px}footer{padding:30px 20px 60px;color:var(--muted);font-size:14px}
+@media(max-width:600px){nav .wrap{height:auto;padding:10px 20px;flex-direction:column;align-items:flex-start;gap:4px}nav .links{gap:14px}.hero{padding-top:40px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="name" href="#top">Mohamad Hammoudeh</a>
+<div class="links"><a href="#projects">Projects</a><a href="#why">Why this layout</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="hero wrap" id="top">
+  <div class="eyebrow">Target role · IT support / end-user computing analyst</div>
+  <h1>I keep people's tech working, and I'm growing into security.</h1>
+  <p class="lede">3+ years of hands-on IT support. BS in Information Technology from NJIT (December 2026). I support users, document fixes and manage access, and I'm working toward security operations (SOC) work.</p>
+  <div class="btns"><a class="btn primary" href="#projects">See the proof</a><a class="btn ghost" href="https://www.linkedin.com/in/mohammedhammoudeh">LinkedIn</a></div>
+</header>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2><p class="sub">Each one maps to something IT support and security employers ask for.</p>
+  <div class="grid">
+    <article class="card"><span class="status wip">First version live · case study in progress</span>
+      <h3>Fix-It Desk: troubleshooting assistant (RAG)</h3>
+      <p>Answers common workplace tech problems from five guides I wrote, shows the exact passage it used, and says when it has no guide. Retrieval, import and checks are working; better synonym matching is next.</p>
+      <p><strong>Shows:</strong> user support, documentation, AI tools and their limits.</p>
+      <div class="links"><a href="https://fixit.mohammedhammoudeh.duckdns.org">Live app</a><a href="https://github.com/mohammedhammoudeh8/is373-fixit-rag">Code + checks</a><a href="https://mohammedhammoudeh8.github.io/is373-rag-research/">Research</a></div></article>
+    <article class="card"><span class="status ok">Done</span>
+      <h3>Hardened self-hosted server + CI/CD</h3>
+      <p>DigitalOcean server with a non-root admin account, key-only SSH (root and password login disabled and verified), HTTPS through Traefik, and GitHub Actions that test, build and deploy to separate QA and production sites.</p>
+      <p><strong>Shows:</strong> security basics, Linux, Docker, change control.</p>
+      <div class="links"><a href="https://github.com/mohammedhammoudeh8/Gridiron">CI/CD repo</a><a href="https://github.com/mohammedhammoudeh8/my-server-studio">Server studio</a></div></article>
+    <article class="card"><span class="status ok">Done</span>
+      <h3>Accounts and server-enforced roles</h3>
+      <p>FastAPI app with signup, login, logout and member/admin permissions checked on the server on every request, with tests proving a forged "admin" token is still refused.</p>
+      <p><strong>Shows:</strong> identity and access management concepts.</p>
+      <div class="links"><a href="https://github.com/mohammedhammoudeh8/my-app-studio">Code + checks</a></div></article>
+    <article class="card"><span class="status wip">In progress · group project</span>
+      <h3>NJIT IT How-To Hub (team)</h3>
+      <p>Short, reviewed guides for common campus tech problems that link back to NJIT's official pages, with a draft → review → publish workflow. My part: source manifest, import and draft workflow.</p>
+      <div class="links"><a href="https://github.com/mohammedhammoudeh8/is373-group-it-guides">Group plan</a></div></article>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2>How one employer posting shaped this site</h2>
+  <p class="sub">Built around <a href="https://mohammedhammoudeh8.github.io/is373-career-research/jobs/">ICE's Analyst, End User Computing posting</a>, my target role.</p>
+  <table>
+    <tr><th>ICE asks for</th><th>Design decision here</th></tr>
+    <tr><td>Supporting hardware, software and network needs for users</td><td>The hero states the target role and support experience first, before anything else.</td></tr>
+    <tr><td>Managing tickets with resolution, escalation and documentation</td><td>Project cards show status (done / in progress) and link straight to code, checks and write-ups, like a ticket with its evidence.</td></tr>
+    <tr><td>Provisioning Active Directory/Azure/Intune users and groups</td><td>The roles project is featured because it's my closest evidence for access management. My gap: no hands-on AD/Entra ID yet (Microsoft Learn fundamentals planned).</td></tr>
+  </table>
+  <p>I chose the <strong>evidence-first</strong> layout over biography-first from my Plan, so a busy hiring manager sees proof in the first screen instead of scrolling past a bio.</p>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="grid">
+    <div class="card"><h3>Ameen Pharmacy</h3><p class="sub" style="margin:0">IT Support &amp; Retail Operations · 2022–present</p><ul class="tight"><li>Support POS systems, pharmacy software, printers and staff devices</li><li>Train non-technical coworkers on systems</li></ul></div>
+    <div class="card"><h3>Liberty Home Guard</h3><p class="sub" style="margin:0">Junior IT Support · phone-based</p><ul class="tight"><li>Phone support for non-technical users</li></ul></div>
+    <div class="card"><h3>NJIT</h3><p class="sub" style="margin:0">BS in Information Technology · December 2026</p><ul class="tight"><li>In progress: Google IT Support, Google Cybersecurity, CompTIA Security+</li></ul></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p><a href="https://www.linkedin.com/in/mohammedhammoudeh">LinkedIn</a> · <a href="https://github.com/mohammedhammoudeh8">GitHub</a></p>
+</div></section>
+<footer class="wrap">IS373 Build checkpoint · first version, Dec 2026. Case studies marked "in progress" are still being written.</footer>
+</body></html>

@@ -27,12 +27,18 @@ table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(-
 th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}th{background:#eef3f7}
 ul.tight{margin:.3em 0;padding-left:20px}footer{padding:30px 20px 60px;color:var(--muted);font-size:14px}
 @media(max-width:600px){nav .wrap{height:auto;padding:10px 20px;flex-direction:column;align-items:flex-start;gap:4px}nav .links{gap:14px}.hero{padding-top:40px}}
+
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:10}.skip:focus{left:12px}
+a:focus-visible,button:focus-visible{outline:3px solid #f5a524;outline-offset:3px;border-radius:6px}
+.muted{color:var(--muted)}.case h2{margin-top:28px}.case p,.case li{max-width:720px}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <nav><div class="wrap"><a class="name" href="#top">Mohamad Hammoudeh</a>
 <div class="links"><a href="#projects">Projects</a><a href="#why">Why this layout</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></div></nav>
 
+<main id="main">
 <header class="hero wrap" id="top">
   <div class="eyebrow">Target role · IT support / end-user computing analyst</div>
   <h1>I keep people's tech working, and I'm growing into security.</h1>
@@ -43,11 +49,11 @@ ul.tight{margin:.3em 0;padding-left:20px}footer{padding:30px 20px 60px;color:var
 <section id="projects"><div class="wrap">
   <h2>Projects</h2><p class="sub">Each one maps to something IT support and security employers ask for.</p>
   <div class="grid">
-    <article class="card"><span class="status wip">First version live · case study in progress</span>
+    <article class="card"><span class="status ok">Live · case study</span>
       <h3>Fix-It Desk: troubleshooting assistant (RAG)</h3>
       <p>Answers common workplace tech problems from five guides I wrote, shows the exact passage it used, and says when it has no guide. Retrieval, import and checks are working; better synonym matching is next.</p>
       <p><strong>Shows:</strong> user support, documentation, AI tools and their limits.</p>
-      <div class="links"><a href="https://fixit.mohammedhammoudeh.duckdns.org">Live app</a><a href="https://github.com/mohammedhammoudeh8/is373-fixit-rag">Code + checks</a><a href="https://mohammedhammoudeh8.github.io/is373-rag-research/">Research</a></div></article>
+      <div class="links"><a href="fixit.html">Case study</a><a href="https://fixit.mohammedhammoudeh.duckdns.org">Live app</a><a href="https://github.com/mohammedhammoudeh8/is373-fixit-rag">Code + checks</a><a href="https://mohammedhammoudeh8.github.io/is373-rag-research/">Research</a></div></article>
     <article class="card"><span class="status ok">Done</span>
       <h3>Hardened self-hosted server + CI/CD</h3>
       <p>DigitalOcean server with a non-root admin account, key-only SSH (root and password login disabled and verified), HTTPS through Traefik, and GitHub Actions that test, build and deploy to separate QA and production sites.</p>
@@ -61,7 +67,7 @@ ul.tight{margin:.3em 0;padding-left:20px}footer{padding:30px 20px 60px;color:var
     <article class="card"><span class="status wip">In progress · group project</span>
       <h3>NJIT IT How-To Hub (team)</h3>
       <p>Short, reviewed guides for common campus tech problems that link back to NJIT's official pages, with a draft → review → publish workflow. My part: source manifest, import and draft workflow.</p>
-      <div class="links"><a href="https://github.com/mohammedhammoudeh8/is373-group-it-guides">Group plan</a></div></article>
+      <div class="links"><a href="group.html">Case study</a><a href="https://github.com/mohammedhammoudeh8/is373-group-it-guides">Group record</a></div></article>
   </div>
 </div></section>
 
@@ -88,7 +94,8 @@ ul.tight{margin:.3em 0;padding-left:20px}footer{padding:30px 20px 60px;color:var
 
 <section id="contact"><div class="wrap">
   <h2>Contact</h2>
-  <p><a href="https://www.linkedin.com/in/mohammedhammoudeh">LinkedIn</a> · <a href="https://github.com/mohammedhammoudeh8">GitHub</a></p>
+  <p>The best way to reach me is LinkedIn.</p><p><a href="https://www.linkedin.com/in/mohammedhammoudeh">LinkedIn</a> · <a href="https://github.com/mohammedhammoudeh8">GitHub</a></p>
 </div></section>
-<footer class="wrap">IS373 Build checkpoint · first version, Dec 2026. Case studies marked "in progress" are still being written.</footer>
+</main>
+<footer class="wrap">IS373 Checked Release · Dec 2026. Sections marked "in progress" are still being written.</footer>
 </body></html>

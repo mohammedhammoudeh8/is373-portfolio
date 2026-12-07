@@ -7,7 +7,7 @@
 <meta name="description" content="Portfolio of Mohamad Hammoudeh: IT support analyst growing into security operations.">
 <style>
 :root{--ink:#13293D;--paper:#F5F7FA;--card:#fff;--accent:#1D62A0;--muted:#5b6b7a;--line:#dbe3ea;--ok:#1f7a4d;--wip:#9a5b00}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
 a{color:var(--accent)}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 nav{position:sticky;top:0;background:rgba(245,247,250,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px;gap:16px}
@@ -26,7 +26,7 @@ section{padding:48px 0;border-top:1px solid var(--line)}h2{font-size:30px;margin
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}th{background:#eef3f7}
 ul.tight{margin:.3em 0;padding-left:20px}footer{padding:30px 20px 60px;color:var(--muted);font-size:14px}
-@media(max-width:600px){nav .wrap{height:auto;padding:10px 20px;flex-direction:column;align-items:flex-start;gap:4px}nav .links{gap:14px}.hero{padding-top:40px}}
+@media(max-width:600px){html{scroll-padding-top:128px}nav .wrap{height:auto;padding:10px 20px;flex-direction:column;align-items:flex-start;gap:4px}nav .links{gap:14px}.hero{padding-top:40px}}
 
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:10}.skip:focus{left:12px}
 a:focus-visible,button:focus-visible{outline:3px solid #f5a524;outline-offset:3px;border-radius:6px}
@@ -41,7 +41,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f5a524;outline-offset:3p
 <div class="eyebrow">Individual final · article 2 of 2</div>
 <h1>Fix-It Desk: a troubleshooting assistant that shows its sources</h1>
 <p class="lede">Small-business employees describe a tech problem in their own words; the app finds the matching passages in five troubleshooting guides I wrote and answers only from them, with citations. If the guides don't cover it, it says so.</p>
-<div class="btns"><a class="btn primary" href="https://fixit.mohammedhammoudeh.duckdns.org">Open the live app</a> <a class="btn ghost" href="https://github.com/mohammedhammoudeh8/is373-fixit-rag">Code, tests and checks</a></div>
+<div class="btns"><a class="btn primary" href="https://fixit.mohammedhammoudeh.duckdns.org">Open the live app</a> <a class="btn ghost" href="https://github.com/mohammedhammoudeh8/is373-fixit-rag">Code, tests and checks</a></div><p class="muted" style="font-size:14px;margin:.5em 0 0">The live app is on my own server. NJIT campus Wi-Fi blocks it, so open it on mobile data or off campus.</p>
 <h2>Problem and reader</h2>
 <p>From my IT support work: most tickets are the same handful of problems (Wi-Fi, printers, passwords, email, slow computers), and people describe them as symptoms ("my laptop won't see the internet"), not keywords. The reader needs short steps they can trust and a clear "call IT now" line.</p>
 <h2>What I built</h2>
@@ -59,7 +59,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f5a524;outline-offset:3p
 <li>Hosted checks on the server (<a href="https://github.com/mohammedhammoudeh8/is373-fixit-rag/blob/main/checks-hosted.txt">results</a>): data survives a restart, a partly answerable question gets only the supported part, every citation matches a retrieved passage</li></ul>
 <h2>Peer review: issues and what changed</h2>
 <p>Classmates Edgar Ojeda and Fangze Wang reviewed this project and filed issues on GitHub. Each issue below links to the report, the fix, and how I retested it.</p>
-<div class="card"><p class="muted" style="margin:0"><!-- PEER-REVIEW-RAG -->Peer review issues are tracked here: <a href="https://github.com/mohammedhammoudeh8/is373-fixit-rag/issues?q=is%3Aissue">is373-fixit-rag issues</a>. Details of each change are added as issues are resolved.</p></div>
+<!-- PEER-REVIEW-RAG --><div style="overflow-x:auto"><table style="min-width:520px"><tr><th>Issue</th><th>What they found</th><th>What I changed</th><th>How I rechecked</th></tr><tr><td><a href='https://github.com/mohammedhammoudeh8/is373-fixit-rag/issues/2'>#2</a><br><span class='muted'>Edgar Ojeda</span></td><td>Chunk IDs like FD-PRINT-01#steps broke links: the browser treated #steps as a page jump and the app never got the full ID.</td><td>Links now URL-encode the ID (/chunks/FD-PRINT-01%23steps) on answer pages and source pages.</td><td>New test follows every chunk link on an answer page and a source page; all open the stored chunk. It failed before the fix.</td></tr><tr><td><a href='https://github.com/mohammedhammoudeh8/is373-fixit-rag/issues/1'>#1</a><br><span class='muted'>Fangze Wang</span></td><td>Numbered steps in retrieved passages showed as one long paragraph.</td><td>Passages keep their original line breaks, so each step shows on its own line.</td><td>New test checks the passage keeps line breaks; asked "The printer says offline" on the live app and the steps show line by line.</td></tr></table></div>
 <h2>Limits and next steps</h2>
 <p>Synonym misses from lexical vectors; tiny corpus; answers depend on a free hosted model. Next: neural embeddings once I can fit a small model, and members-only asking.</p>
 <p class="muted">Help received: Claude (AI) wrote most of the code and drafted the guides from my plan; I deployed, configured and checked it.</p>

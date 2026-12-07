@@ -7,7 +7,7 @@
 <meta name="description" content="Portfolio of Mohamad Hammoudeh: IT support analyst growing into security operations.">
 <style>
 :root{--ink:#13293D;--paper:#F5F7FA;--card:#fff;--accent:#1D62A0;--muted:#5b6b7a;--line:#dbe3ea;--ok:#1f7a4d;--wip:#9a5b00}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
 a{color:var(--accent)}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 nav{position:sticky;top:0;background:rgba(245,247,250,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px;gap:16px}
@@ -26,7 +26,7 @@ section{padding:48px 0;border-top:1px solid var(--line)}h2{font-size:30px;margin
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}th{background:#eef3f7}
 ul.tight{margin:.3em 0;padding-left:20px}footer{padding:30px 20px 60px;color:var(--muted);font-size:14px}
-@media(max-width:600px){nav .wrap{height:auto;padding:10px 20px;flex-direction:column;align-items:flex-start;gap:4px}nav .links{gap:14px}.hero{padding-top:40px}}
+@media(max-width:600px){html{scroll-padding-top:128px}nav .wrap{height:auto;padding:10px 20px;flex-direction:column;align-items:flex-start;gap:4px}nav .links{gap:14px}.hero{padding-top:40px}}
 
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:10}.skip:focus{left:12px}
 a:focus-visible,button:focus-visible{outline:3px solid #f5a524;outline-offset:3px;border-radius:6px}
@@ -53,7 +53,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f5a524;outline-offset:3p
       <h3>Fix-It Desk: troubleshooting assistant (RAG)</h3>
       <p>Answers common workplace tech problems from five guides I wrote, shows the exact passage it used, and says when it has no guide. Retrieval, import and checks are working; better synonym matching is next.</p>
       <p><strong>Shows:</strong> user support, documentation, AI tools and their limits.</p>
-      <div class="links"><a href="fixit.html">Case study</a><a href="https://fixit.mohammedhammoudeh.duckdns.org">Live app</a><a href="https://github.com/mohammedhammoudeh8/is373-fixit-rag">Code + checks</a><a href="https://mohammedhammoudeh8.github.io/is373-rag-research/">Research</a></div></article>
+      <div class="links"><a href="fixit.html">Case study</a><a href="https://fixit.mohammedhammoudeh.duckdns.org">Live app</a><a href="https://github.com/mohammedhammoudeh8/is373-fixit-rag">Code + checks</a><a href="https://mohammedhammoudeh8.github.io/is373-rag-research/">Research</a></div><p class="muted" style="font-size:14px;margin:.5em 0 0">The live app is on my own server. NJIT campus Wi-Fi blocks it, so open it on mobile data or off campus.</p></article>
     <article class="card"><span class="status ok">Done</span>
       <h3>Hardened self-hosted server + CI/CD</h3>
       <p>DigitalOcean server with a non-root admin account, key-only SSH (root and password login disabled and verified), HTTPS through Traefik, and GitHub Actions that test, build and deploy to separate QA and production sites.</p>

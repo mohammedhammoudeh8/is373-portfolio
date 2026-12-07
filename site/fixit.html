@@ -36,9 +36,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #f5a524;outline-offset:3p
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav><div class="wrap"><a class="name" href="index.html">Mohamad Hammoudeh</a>
-<div class="links"><a href="index.html#projects">Projects</a><a href="fixit.html">Fix-It Desk</a><a href="group.html">Group project</a><a href="index.html#contact">Contact</a></div></div></nav>
+<div class="links"><a href="index.html#projects">Projects</a><a href="final.html">Final project</a><a href="fixit.html">Fix-It Desk</a><a href="group.html">Group project</a><a href="index.html#contact">Contact</a></div></div></nav>
 <main id="main" class="wrap case" style="padding-top:40px;padding-bottom:40px">
-<div class="eyebrow">Individual project · case study</div>
+<div class="eyebrow">Individual final · article 2 of 2</div>
 <h1>Fix-It Desk: a troubleshooting assistant that shows its sources</h1>
 <p class="lede">Small-business employees describe a tech problem in their own words; the app finds the matching passages in five troubleshooting guides I wrote and answers only from them, with citations. If the guides don't cover it, it says so.</p>
 <div class="btns"><a class="btn primary" href="https://fixit.mohammedhammoudeh.duckdns.org">Open the live app</a> <a class="btn ghost" href="https://github.com/mohammedhammoudeh8/is373-fixit-rag">Code, tests and checks</a></div>
@@ -55,9 +55,13 @@ a:focus-visible,button:focus-visible{outline:3px solid #f5a524;outline-offset:3p
 <h2>Evidence</h2>
 <ul><li>Supported question ("printer says offline") → FD-PRINT-01 passages → cited answer</li>
 <li>Unsupported question ("guest Wi-Fi password") → "I don't have a guide for that. Please contact IT", no invented password</li>
-<li>Automated tests in GitHub Actions: import counts, no duplicates on re-import, expected guide for each evaluation question, abstention</li></ul>
+<li>Automated tests in GitHub Actions: import counts, no duplicates on re-import, expected guide for each evaluation question, abstention, and no public write routes</li>
+<li>Hosted checks on the server (<a href="https://github.com/mohammedhammoudeh8/is373-fixit-rag/blob/main/checks-hosted.txt">results</a>): data survives a restart, a partly answerable question gets only the supported part, every citation matches a retrieved passage</li></ul>
+<h2>Peer review: issues and what changed</h2>
+<p>Classmates Edgar Ojeda and Fangze Wang reviewed this project and filed issues on GitHub. Each issue below links to the report, the fix, and how I retested it.</p>
+<div class="card"><p class="muted" style="margin:0"><!-- PEER-REVIEW-RAG -->Peer review issues are tracked here: <a href="https://github.com/mohammedhammoudeh8/is373-fixit-rag/issues?q=is%3Aissue">is373-fixit-rag issues</a>. Details of each change are added as issues are resolved.</p></div>
 <h2>Limits and next steps</h2>
 <p>Synonym misses from lexical vectors; tiny corpus; answers depend on a free hosted model. Next: neural embeddings once I can fit a small model, and members-only asking.</p>
 <p class="muted">Help received: Claude (AI) wrote most of the code and drafted the guides from my plan; I deployed, configured and checked it.</p>
-<p style="margin-top:32px"><a href="index.html#projects">← Back to projects</a> · <a href="index.html#contact">Contact</a></p>
+<p style="margin-top:32px"><a href="final.html">← Final project overview</a> · <a href="index.html#contact">Contact</a></p>
 </main><footer class="wrap">IS373 Checked Release · Dec 2026.</footer></body></html>

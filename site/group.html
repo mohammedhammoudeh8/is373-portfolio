@@ -72,7 +72,7 @@ footer{max-width:760px;margin:0 auto;padding:30px 24px 60px;color:var(--soft);fo
 <h1>Career Pathway Explorer</h1>
 <p class="lede">A new IT student types what they like doing, like "fixing computers and helping people", and gets matching career paths. Every pay and job outlook figure is cited to the U.S. Bureau of Labor Statistics, and a page only shows up after a teammate has checked it.</p>
 <div class="cta">
-  <a class="btn go" href="https://pathways.mohammedhammoudeh.duckdns.org/try?q=fixing+computers+and+helping+people">Try a match</a>
+  <a class="btn go" href="https://pathways.mohammedhammoudeh.duckdns.org/">Try it</a>
   <a class="btn plain" href="https://github.com/edgaroj52218/is373-group-content-system">Team repo</a>
 </div>
 <p class="hint">Runs on my own server. NJIT Wi-Fi blocks it, so open it on mobile data or off campus.</p>
@@ -96,7 +96,7 @@ footer{max-width:760px;margin:0 auto;padding:30px 24px 60px;color:var(--soft);fo
   <li><b>Get it reviewed.</b>I opened a pull request. Edgar checked it against BLS, added himself as reviewer, and set it to published. <a href="https://github.com/edgaroj52218/is373-group-content-system/pull/1">Pull request #1</a></li>
   <li><b>Import it.</b>The importer checks every page first. It refuses the whole import if a section has no source tag, cites a source that isn't on the list, or names the author as their own reviewer. Then it splits each page into sections and stores a word vector for each one.</li>
   <li><b>Match it.</b>The student's words become a vector the same way. Each published pathway is ranked by its closest section. Below a score of 0.06 it says there's no close match instead of guessing.</li>
-  <li><b>Show it.</b>The result includes the section that matched, the cited facts, and a link back to the BLS page.</li>
+  <li><b>Show it.</b>Edgar's search page shows the pathway, a one-line "why it fits" from the matched section, and a link back to the BLS page. I connected it by serving his page from my app and having the API return the fields it reads, without changing his code. <a href="https://github.com/edgaroj52218/is373-group-content-system/compare/main...connect-student-page">Integration change</a></li>
 </ol>
 
 <h2>Why word vectors (TF-IDF)</h2>
@@ -104,7 +104,7 @@ footer{max-width:760px;margin:0 auto;padding:30px 24px 60px;color:var(--soft);fo
 
 <h2>Checks</h2>
 <h3>Automated tests</h3>
-<p>14 tests pass, including Fangze's review-workflow tests. Mine cover: re-importing doesn't create duplicates, sample interests match the right pathway, unrelated interests return nothing, drafts never match, and the import refuses uncited sections, unknown sources, self-review, and leaves the old data in place when it fails.</p>
+<p>18 tests pass, including Fangze's review-workflow tests and my integration tests, and Edgar's own page tests still pass against the connected API. Mine cover: re-importing doesn't create duplicates, sample interests match the right pathway, unrelated interests return nothing, drafts never match, and the import refuses uncited sections, unknown sources, self-review, and leaves the old data in place when it fails.</p>
 
 <h3>Before and after review</h3>
 <p>This is the check I'd point to. The same search, before and after a teammate published my page:</p>
@@ -112,14 +112,13 @@ footer{max-width:760px;margin:0 auto;padding:30px 24px 60px;color:var(--soft);fo
   <div class="panel before"><h3>Before (hosted, Dec 7)</h3><p>2 pages imported, 0 published. "fixing computers and helping people" returned no results with the message "No published pathway matches these interests closely enough yet." That's the review rule working.</p></div>
   <div class="panel after"><h3>After Edgar published it (Dec 9)</h3><p>Same search returns IT support (score 0.42) matched on its "Skills and qualities" section, with the BLS source link. Unrelated interests like "baking bread and painting" still return nothing.</p></div>
 </div>
-<p class="muted">The hosted check also confirmed that write requests to the API are rejected (405).</p>
+<p class="muted">The hosted check also confirmed that write requests to the API are rejected (405). In a real browser at desktop and phone width, typing that search on Edgar's page shows the IT support card with its BLS link, and an unrelated search says no matches.</p>
 
 <h3>What I fixed along the way</h3>
-<p>The first test run on GitHub failed with "No module named 'app'". It passed on my machine because I ran tests a different way. I added a small <code>pytest.ini</code> so tests find the app folder however they're run, and the pull request went green. Also, a few minutes after the site went live, the logs showed bots probing for files like <code>.env</code> and SSH keys. All of them got 404, since the app only serves its own routes and no secrets are in the image.</p>
+<p>The first test run on GitHub failed with "No module named 'app'". It passed on my machine because I ran tests a different way. I added a small <code>pytest.ini</code> so tests find the app folder however they're run, and the pull request went green. I also turned off search logging on the server, since Edgar's privacy note pointed out that search text would otherwise sit in the logs. And a few minutes after the site went live, the logs showed bots probing for files like <code>.env</code> and SSH keys. All of them got 404, since the app only serves its own routes and no secrets are in the image.</p>
 
 <h2>What's not finished</h2>
 <ul>
-  <li>Edgar's student search page isn't connected to my API yet. It expects a slightly different response format, so for now the plain test page is how you try it.</li>
   <li>Only IT support is published. My SOC analyst page and Fangze's two pages still need review, and Edgar's two pages aren't written yet.</li>
   <li>After each merge, I still update the server by hand. Auto-deploy like my other projects would be the next step.</li>
   <li>The figures are national, not New Jersey, and the matcher misses synonyms.</li>

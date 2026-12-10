@@ -96,7 +96,7 @@ footer{max-width:760px;margin:0 auto;padding:30px 24px 60px;color:var(--soft);fo
   <li><b>Get it reviewed.</b>I opened a pull request. Edgar checked it against BLS, added himself as reviewer, and set it to published. <a href="https://github.com/edgaroj52218/is373-group-content-system/pull/1">Pull request #1</a></li>
   <li><b>Import it.</b>The importer checks every page first. It refuses the whole import if a section has no source tag, cites a source that isn't on the list, or names the author as their own reviewer. Then it splits each page into sections and stores a word vector for each one.</li>
   <li><b>Match it.</b>The student's words become a vector the same way. Each published pathway is ranked by its closest section. Below a score of 0.06 it says there's no close match instead of guessing.</li>
-  <li><b>Show it.</b>Edgar's search page shows the pathway, a one-line "why it fits" from the matched section, and a link back to the BLS page. I connected it by serving his page from my app and having the API return the fields it reads, without changing his code. <a href="https://github.com/edgaroj52218/is373-group-content-system/compare/main...connect-student-page">Integration change</a></li>
+  <li><b>Show it.</b>Edgar's search page shows the pathway, a one-line "why it fits" from the matched section, and a link back to the BLS page. I connected it by serving his page from my app and having the API return the fields it reads, without changing his code. <a href="https://github.com/edgaroj52218/is373-group-content-system/pull/4">Pull request #4</a></li>
 </ol>
 
 <h2>Why word vectors (TF-IDF)</h2>

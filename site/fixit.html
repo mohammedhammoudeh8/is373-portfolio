@@ -40,7 +40,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f5a524;outline-offset:3p
 <main id="main" class="wrap case" style="padding-top:40px;padding-bottom:40px">
 <div class="eyebrow">Individual final · article 2 of 2</div>
 <h1>Fix-It Desk: a troubleshooting assistant that shows its sources</h1>
-<p class="lede">Small-business employees describe a tech problem in their own words; the app finds the matching passages in five troubleshooting guides I wrote and answers only from them, with citations. If the guides don't cover it, it says so.</p>
+<p class="lede">Small-business employees describe a tech problem in their own words; the app finds the matching passages in fifteen troubleshooting guides I wrote and answers only from them, with numbered citations. If the guides don't cover it, it says so, and if the steps don't work it drafts an IT ticket.</p>
 <div class="btns"><a class="btn primary" href="https://fixit.mohammedhammoudeh.duckdns.org">Open the live app</a> <a class="btn ghost" href="https://github.com/mohammedhammoudeh8/is373-fixit-rag">Code, tests and checks</a></div><p class="muted" style="font-size:14px;margin:.5em 0 0">The live app is on my own server. NJIT campus Wi-Fi blocks it, so open it on mobile data or off campus.</p>
 <h2>Problem and reader</h2>
 <p>From my IT support work: most tickets are the same handful of problems (Wi-Fi, printers, passwords, email, slow computers), and people describe them as symptoms ("my laptop won't see the internet"), not keywords. The reader needs short steps they can trust and a clear "call IT now" line.</p>
@@ -50,18 +50,33 @@ a:focus-visible,button:focus-visible{outline:3px solid #f5a524;outline-offset:3p
 <li>Retrieval by cosine similarity, top 3 above a threshold; Google Gemini (gemini-3.5-flash-lite) answers from only those passages and cites them</li>
 <li>Pages for sources, the import record and each stored chunk, so every answer can be traced back</li>
 <li>Hosted in Docker on my DigitalOcean server behind Traefik and HTTPS, with data on a Docker volume</li></ul>
+<h2>Improve: the v2 upgrade (Dec 10)</h2>
+<p>The first version worked but was thin: five guides, and most real questions fell outside them. It also matched off-topic questions on common words. "When is the office holiday party?" pulled up the Wi-Fi guide because both say "office". For Improve I measured it first, then rebuilt it.</p>
+<ul><li><strong>Ten more guides</strong> (15 total, 60 chunks): VPN, two-step sign-in, Teams calls, OneDrive, phishing, new laptop setup, monitors and docks, installing apps, sound, and crashes.</li>
+<li><strong>BM25 search with an IT synonym list</strong> in place of TF-IDF cosine. "Can't get online" also searches wifi/internet/network, "mic" finds microphone, "sketchy message" finds the phishing guide.</li>
+<li><strong>A stricter "no guide" rule:</strong> a match has to include a specific word, not just "office" or "time", and a match on a single word has to be strong.</li>
+<li><strong>Numbered citations:</strong> the answer says "Restart the printer [1]", and [1] opens the exact stored passage. A label says "Strong match", "Partial match" or "Not covered by any guide".</li>
+<li><strong>Follow-ups:</strong> "that didn't work" keeps the earlier question, and the model gives the remaining steps instead of repeating them.</li>
+<li><strong>Draft an IT ticket:</strong> one click fills in the category, a priority (High for security or outage words), the problem in the user's words and what they already tried, ready to paste into a help desk. Nothing is stored or sent.</li>
+<li><strong>An evaluation page</strong> (<a href="https://fixit.mohammedhammoudeh.duckdns.org/eval">/eval</a>) that re-scores the search live on every load.</li></ul>
+<h3>The check and what changed</h3>
+<p>I wrote 42 test questions the way coworkers actually ask, ran them against the old search on the same 15 guides, built the upgrade, then wrote 18 more questions afterwards that I never tuned on.</p>
+<div style="overflow-x:auto"><table style="min-width:520px"><tr><th></th><th>Tuning set, before → after</th><th>Held-out set, before → after</th></tr>
+<tr><td>Right guide is the top result</td><td>89% → 100%</td><td>80% → 80%</td></tr>
+<tr><td>Off-topic question gets "no guide"</td><td>29% → 100%</td><td>0% → 67%</td></tr></table></div>
+<p>The tuning score is flattering because I built the synonym list from those questions. The honest result is the held-out column: the upgrade finds the right guide just as often as before, and the real gain is that it stops answering questions it has no guide for. It still misses some: "wifi keeps dropping" goes to the printer guide, and "request a new desk chair" isn't refused. The <a href="https://fixit.mohammedhammoudeh.duckdns.org/eval">eval page</a> lists every miss.</p>
 <h2>Decisions and trade-offs</h2>
-<p><strong>Vector over graph:</strong> five independent guides don't have enough relationships to justify a graph. <strong>TF-IDF instead of neural embeddings:</strong> my server has 1 GB RAM. The cost is real: "call IT" doesn't match "contact IT", which my tests record as a known failure. <strong>Gemini instead of Groq:</strong> Groq blocked new signups when I deployed, and the newest Gemini models returned 503 "high demand", so I used the lite model.</p>
+<p><strong>Vector over graph:</strong> five independent guides don't have enough relationships to justify a graph. <strong>Word-based search (TF-IDF, then BM25 + synonyms) instead of neural embeddings:</strong> my server has 1 GB RAM, and I can see exactly why each passage matched. The cost is real: synonyms only work if they're in my list, and "call IT instead of fixing it myself" still finds nothing, which my tests record as a known failure. <strong>Gemini instead of Groq:</strong> Groq blocked new signups when I deployed, and the newest Gemini models returned 503 "high demand", so I used the lite model.</p>
 <h2>Evidence</h2>
 <ul><li>Supported question ("printer says offline") → FD-PRINT-01 passages → cited answer</li>
 <li>Unsupported question ("guest Wi-Fi password") → "I don't have a guide for that. Please contact IT", no invented password</li>
-<li>Automated tests in GitHub Actions: import counts, no duplicates on re-import, expected guide for each evaluation question, abstention, and no public write routes</li>
+<li>Automated tests in GitHub Actions (25 passing, 1 known failure): import counts, no duplicates on re-import, synonyms reaching the right guide, off-topic questions refused, citation links, follow-ups, ticket drafts, minimum eval scores, and no public write routes</li>
 <li>Hosted checks on the server (<a href="https://github.com/mohammedhammoudeh8/is373-fixit-rag/blob/main/checks-hosted.txt">results</a>): data survives a restart, a partly answerable question gets only the supported part, every citation matches a retrieved passage</li></ul>
 <h2>Peer review: issues and what changed</h2>
 <p>Classmates Edgar Ojeda and Fangze Wang reviewed this project and filed issues on GitHub. Each issue below links to the report, the fix, and how I retested it.</p>
 <!-- PEER-REVIEW-RAG --><div style="overflow-x:auto"><table style="min-width:520px"><tr><th>Issue</th><th>What they found</th><th>What I changed</th><th>How I rechecked</th></tr><tr><td><a href='https://github.com/mohammedhammoudeh8/is373-fixit-rag/issues/2'>#2</a><br><span class='muted'>Edgar Ojeda</span></td><td>Chunk IDs like FD-PRINT-01#steps broke links: the browser treated #steps as a page jump and the app never got the full ID.</td><td>Links now URL-encode the ID (/chunks/FD-PRINT-01%23steps) on answer pages and source pages.</td><td>New test follows every chunk link on an answer page and a source page; all open the stored chunk. It failed before the fix.</td></tr><tr><td><a href='https://github.com/mohammedhammoudeh8/is373-fixit-rag/issues/1'>#1</a><br><span class='muted'>Fangze Wang</span></td><td>Numbered steps in retrieved passages showed as one long paragraph.</td><td>Passages keep their original line breaks, so each step shows on its own line.</td><td>New test checks the passage keeps line breaks; asked "The printer says offline" on the live app and the steps show line by line.</td></tr></table></div>
 <h2>Limits and next steps</h2>
-<p>Synonym misses from lexical vectors; tiny corpus; answers depend on a free hosted model. Next: neural embeddings once I can fit a small model, and members-only asking.</p>
-<p class="muted">Help received: Claude (AI) wrote most of the code and drafted the guides from my plan; I deployed, configured and checked it.</p>
+<p>Synonyms only work if they're in my list; 15 guides is still small; answers depend on a free hosted model. Next: a small embedding model alongside BM25 for meaning-based matches, more held-out questions, and members-only asking.</p>
+<p class="muted">Help received: Claude (AI) wrote most of the code and drafted the guides from my plan, including the v2 upgrade; I chose what to build, deployed, configured and checked it.</p>
 <p style="margin-top:32px"><a href="final.html">← Final project overview</a> · <a href="index.html#contact">Contact</a></p>
 </main><footer class="wrap">IS373 Checked Release · Dec 2026.</footer></body></html>

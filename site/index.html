@@ -47,10 +47,7 @@ nav .links a.mini{background:var(--flag);color:var(--ink);padding:8px 14px;borde
 .mail .hdr b{color:var(--ink);font-weight:500}
 .mail .subj{font-weight:700;color:var(--ink);font-size:17px;margin-top:6px}
 .mail p{margin:0 0 10px;font-family:"IBM Plex Serif",Georgia,serif}
-mark{background:linear-gradient(transparent 12%,var(--flag) 12%,var(--flag) 88%,transparent 88%);color:inherit;padding:0 2px;
-  background-size:0% 100%;background-repeat:no-repeat;animation:swipe .45s ease-out forwards;animation-delay:.5s}
-.f2 mark{animation-delay:.9s}.f3 mark{animation-delay:1.3s}.f4 mark{animation-delay:1.7s}
-@keyframes swipe{to{background-size:100% 100%}}
+
 .note{display:block;font:italic 13.5px/1.35 "IBM Plex Serif",Georgia,serif;color:var(--alarm);margin:2px 0 8px}
 .stamp{position:absolute;right:18px;bottom:-22px;background:var(--alarm);color:#fff;font-weight:900;font-size:16px;
   padding:10px 18px;border-radius:6px;transform:rotate(-4deg);opacity:0;animation:stamp .35s 2.2s cubic-bezier(.2,1.6,.4,1) forwards}
@@ -108,9 +105,48 @@ footer a{color:var(--soft)}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  mark{animation:none;background-size:100% 100%}
-  .stamp{animation:none;opacity:1}
+  .mail.solved .stamp{animation:none;opacity:1}
 }
+
+/* spot-the-scam game */
+.game{position:relative}
+.gamebar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;color:#fff}
+.gamebar b{font-size:17px}
+.count{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:#B9C9D8}
+.count i{width:11px;height:11px;border-radius:50%;border:2px solid #B9C9D8;display:inline-block;transition:background .2s,border-color .2s}
+.count i.on{background:var(--flag);border-color:var(--flag)}
+button.flagbtn{all:unset;cursor:pointer;border-radius:3px;padding:0 2px;background-image:linear-gradient(transparent 12%,var(--flag) 12%,var(--flag) 88%,transparent 88%);background-size:0% 100%;background-repeat:no-repeat;transition:background-size .35s ease-out;outline-offset:2px;text-decoration:underline dotted rgba(15,42,68,.35);text-underline-offset:3px}
+button.flagbtn:hover{text-decoration-color:var(--alarm)}
+button.flagbtn:focus-visible{outline:2px solid var(--ink)}
+button.flagbtn.found{background-size:100% 100%;text-decoration:none;cursor:default}
+.mail .note{display:block;max-height:0;overflow:hidden;opacity:0;margin:0;transition:max-height .3s,opacity .3s,margin .3s}
+.mail .note.show{max-height:40px;opacity:1;margin:2px 0 8px}
+.stamp{opacity:0;pointer-events:none}
+.mail.solved .stamp{animation:stamp .35s cubic-bezier(.2,1.6,.4,1) forwards}
+.reveal{all:unset;cursor:pointer;color:#B9C9D8;font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
+.reveal:hover{color:#fff}
+.win{margin-top:34px;color:#fff;font-size:15.5px;min-height:24px}
+.win a{color:var(--flag);font-weight:700}
+@media(prefers-reduced-motion:reduce){button.flagbtn,.mail .note{transition:none}}
+
+/* ticket queue */
+.queue{display:grid;gap:16px}
+.ticket{display:grid;grid-template-columns:150px 1fr auto;gap:22px;align-items:center;background:var(--sheet);border:1px solid var(--rule);border-left:6px solid var(--ink);border-radius:12px;padding:22px 26px;transition:transform .15s,box-shadow .15s}
+.ticket:hover{transform:translateY(-2px);box-shadow:0 18px 32px -24px rgba(15,42,68,.6)}
+.ticket.big{border-left-color:var(--alarm);padding:30px 30px}
+.tmeta{display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--soft)}
+.tid{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;color:var(--ink);font-weight:700}
+.status{display:inline-block;width:max-content;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px}
+.s-live{background:#DDF3E6;color:#1E7A4C}.s-team{background:#E1ECF8;color:var(--link)}.s-done{background:#ECEFF3;color:var(--soft)}
+.ticket h3{margin:0 0 4px;font-size:22px;letter-spacing:-.01em}
+.ticket.big h3{font-size:34px;letter-spacing:-.03em}
+.ticket p{margin:0;color:var(--soft)}
+.ticket .by{font-size:13.5px;margin-top:8px;color:var(--soft)}
+.tacts{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.tacts .btn{padding:11px 18px;font-size:15.5px;text-align:center}
+.feat{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.feat span{font-size:13.5px;background:var(--mist);border-radius:99px;padding:4px 11px;color:var(--ink)}
+@media(max-width:820px){.ticket{grid-template-columns:1fr;gap:12px}.tmeta{flex-direction:row;align-items:center;gap:10px}.tacts{flex-direction:row;flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -129,20 +165,25 @@ footer a{color:var(--soft)}
     </div>
   </div>
 
-  <figure class="mail" aria-label="Example: a phishing email with its red flags highlighted">
-    <div class="hdr">
-      <div>From: <b>PayPal Support &lt;service@<mark>paypa1-secure.top</mark>&gt;</b></div>
-      <span class="note">That "l" is a 1.</span>
-      <div class="subj">Your account has been limited</div>
-    </div>
-    <p class="f2"><mark>Verify within 24 hours</mark> or your account will be closed.</p>
-    <span class="note">Fake deadline.</span>
-    <p class="f3">Confirm here: <mark>bit.ly/pp-verify-acct</mark></p>
-    <span class="note">Hidden link.</span>
-    <p class="f4">Questions? <mark>Call 1-888-555-0142.</mark></p>
-    <span class="note">Callback scam.</span>
-    <div class="stamp">Likely phishing</div>
-  </figure>
+  <div class="game">
+    <div class="gamebar"><b>Can you spot the scam? Tap the 4 red flags.</b>
+      <span class="count" aria-live="polite"><span id="found">0 of 4</span><i></i><i></i><i></i><i></i></span></div>
+    <figure class="mail" id="mail" aria-label="A made-up phishing email. Find the 4 red flags.">
+      <div class="hdr">
+        <div>From: <b>PayPal &lt;service@<button type="button" class="flagbtn" data-flag>paypa1-secure.top</button>&gt;</b></div>
+        <span class="note">That "l" is a 1, and .top isn't PayPal.</span>
+        <div class="subj">Your account has been limited</div>
+      </div>
+      <p><button type="button" class="flagbtn" data-flag>Verify within 24 hours</button> or your account will be closed.</p>
+      <span class="note">A fake deadline to rush you.</span>
+      <p>Confirm here: <button type="button" class="flagbtn" data-flag>bit.ly/pp-verify-acct</button></p>
+      <span class="note">A short link hides where it really goes.</span>
+      <p>Questions? <button type="button" class="flagbtn" data-flag>Call 1-888-555-0142.</button></p>
+      <span class="note">Callback scam. The real number is on PayPal's site.</span>
+      <div class="stamp">Likely phishing</div>
+    </figure>
+    <div class="win" id="win" aria-live="polite"><button type="button" class="reveal" id="reveal">Stuck? Show me</button></div>
+  </div>
 </header></div>
 
 <div class="wrap">
@@ -153,36 +194,35 @@ footer a{color:var(--soft)}
 </div>
 
 <section id="projects"><div class="wrap">
-  <h2>My work</h2>
-  <article class="feature">
-    <div>
-      <h3>Unmask</h3>
-      <p>Paste a suspicious email, text or file. See every red flag, explained in plain English.</p>
-      <div class="cta">
-        <a class="btn go" href="https://unmask-28yo.onrender.com">Try it now</a>
-        <a class="btn plain" href="https://github.com/mohammedhammoudeh8/Unmask">See the code</a>
-      </div>
-    </div>
-    <div class="chips">
-      <div class="chip"><b>Phish Check</b><span>Fake senders, lookalike links, scam pressure</span></div>
-      <div class="chip"><b>Prompt X-Ray</b><span>Hidden instructions aimed at AI tools</span></div>
-      <div class="chip"><b>Live link checks</b><span>Google Safe Browsing and VirusTotal</span></div>
-    </div>
-  </article>
-
-  <div class="tiles">
-    <a class="tile" href="https://fixit.mohammedhammoudeh.duckdns.org">
-      <span class="ico i1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><h3>Fix-It Desk</h3><p>Describe a tech problem, get steps from a guide, with the source shown.</p><span class="open">Try it</span></a>
-    <a class="tile" href="https://pathways.fwang-is373.lol/">
-      <span class="ico i2" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><h3>Career Pathway Explorer</h3><p>Team project. Type what you enjoy, get IT careers backed by government data.</p><span class="open">Try it</span></a>
-    <a class="tile" href="https://github.com/mohammedhammoudeh8/Gridiron">
-      <span class="ico i3" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3>Locked-down server</h3><p>Key-only SSH, HTTPS, and auto-deploys to test and live sites.</p><span class="open">See the code</span></a>
+  <h2>My ticket queue</h2>
+  <div class="queue">
+    <article class="ticket big">
+      <div class="tmeta"><span class="tid">#SEC-001</span><span class="status s-live">Live</span><span>Priority: high</span></div>
+      <div><h3>Unmask</h3><p>Paste a suspicious email, text or file. See every red flag, explained in plain English.</p>
+        <div class="feat"><span>Phish Check</span><span>Prompt X-Ray</span><span>Safe Browsing + VirusTotal</span></div></div>
+      <div class="tacts"><a class="btn go" href="https://unmask-28yo.onrender.com">Try it now</a><a class="btn plain" href="https://github.com/mohammedhammoudeh8/Unmask">See the code</a></div>
+    </article>
+    <article class="ticket">
+      <div class="tmeta"><span class="tid">#HD-014</span><span class="status s-live">Live</span></div>
+      <div><h3>Fix-It Desk</h3><p>An AI help desk you can chat with. It answers from 15 guides I wrote and shows the exact passage.</p></div>
+      <div class="tacts"><a class="btn go" href="https://fixit.mohammedhammoudeh.duckdns.org">Try it</a><a class="btn plain" href="fixit.html">Case study</a></div>
+    </article>
+    <article class="ticket">
+      <div class="tmeta"><span class="tid">#TEAM-006</span><span class="status s-team">Team project</span></div>
+      <div><h3>Career Pathway Explorer</h3><p>Type what you enjoy, get IT careers backed by government data. I built the import and matching.</p></div>
+      <div class="tacts"><a class="btn go" href="https://pathways.fwang-is373.lol/">Try it</a><a class="btn plain" href="group.html">Case study</a></div>
+    </article>
+    <article class="ticket">
+      <div class="tmeta"><span class="tid">#OPS-002</span><span class="status s-done">Resolved</span></div>
+      <div><h3>Locked-down server</h3><p>Key-only SSH, HTTPS, and auto-deploys to test and live sites.</p></div>
+      <div class="tacts"><a class="btn plain" href="https://github.com/mohammedhammoudeh8/Gridiron">See the code</a></div>
+    </article>
   </div>
 </div></section>
 
 <section id="contact"><div class="wrap">
   <div class="contact">
-    <h2>Hiring for IT support or security?</h2>
+    <h2>Need IT support or security help on your team? Open a ticket with me.</h2>
     <div class="cta">
       <a class="btn go" href="https://www.linkedin.com/in/mohammedhammoudeh">Message me on LinkedIn</a>
       <a class="btn plain" href="https://github.com/mohammedhammoudeh8">GitHub</a>
@@ -190,6 +230,25 @@ footer a{color:var(--soft)}
   </div>
 </div></section>
 </main>
-<footer class="wrap"><span>Case studies:</span><a href="fixit.html">Fix-It Desk</a><a href="group.html">Career Pathway Explorer</a><a href="career.html">Career research</a><a href="final.html">IS373 final</a></footer>
+<footer class="wrap"><span>Case studies:</span><a href="fixit.html">Fix-It Desk</a><a href="group.html">Career Pathway Explorer</a><a href="career.html">Career research</a><a href="final.html">IS373 final</a><span>The email above is made up. Its domain and phone number are fake.</span></footer>
+<script>
+(function(){
+  const flags=[...document.querySelectorAll('[data-flag]')],dots=document.querySelectorAll('.count i'),
+        mail=document.getElementById('mail'),win=document.getElementById('win'),out=document.getElementById('found');
+  let n=0;
+  function find(b){
+    if(b.classList.contains('found'))return;
+    b.classList.add('found');b.setAttribute('aria-pressed','true');
+    const holder=b.closest('p, .hdr');let note=holder.nextElementSibling;
+    if(holder.classList.contains('hdr'))note=holder.querySelector('.note');
+    if(note)note.classList.add('show');
+    dots[n].classList.add('on');n++;out.textContent=n+' of 4';
+    if(n===4){mail.classList.add('solved');
+      win.innerHTML='All 4 found. <a href="https://unmask-28yo.onrender.com">Unmask catches them in seconds. Try it on a real message.</a>';}
+  }
+  flags.forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>find(b))});
+  document.getElementById('reveal').addEventListener('click',()=>{flags.forEach(b=>find(b))});
+})();
+</script>
 </body>
 </html>

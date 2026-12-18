@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamad Hammoudeh | Player 1</title>
+<meta name="description" content="Mohamad Hammoudeh: IT support moving into security. Projects, experience and contact.">
+<style>
+@font-face{font-family:"Press Start 2P";src:url(fonts/press-start-2p.woff2) format("woff2");font-display:swap}
+:root{
+  --bg:#130F2B; --bg2:#1C1640; --panel:#221B4D; --line:#3A3175;
+  --txt:#EDEAFF; --dim:#A69FD6;
+  --yel:#FFD84D; --pink:#FF4FA3; --cyan:#3FE0FF; --grn:#57F287; --red:#FF5A5A;
+  --px:"Press Start 2P",ui-monospace,monospace;
+  --body:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.6 var(--body);overflow-x:hidden}
+a{color:var(--cyan)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--yel);color:var(--bg);padding:8px 14px;z-index:30}.skip:focus{left:12px}
+.px{font-family:var(--px);letter-spacing:.02em;line-height:1.5}
+
+/* CRT feel: scanlines + soft vignette over everything */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+  background:repeating-linear-gradient(to bottom,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:49;
+  background:radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.45))}
+
+/* top HUD */
+.hud{position:sticky;top:0;z-index:20;background:rgba(19,15,43,.92);backdrop-filter:blur(6px);border-bottom:3px solid var(--line)}
+.hud .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.hud .p1{font-family:var(--px);font-size:12px;color:var(--yel);text-decoration:none}
+.hud nav{display:flex;gap:20px}
+.hud nav a{font-family:var(--px);font-size:11px;color:var(--dim);text-decoration:none}
+.hud nav a:hover{color:var(--txt)}
+.coin{font-family:var(--px);font-size:11px;color:var(--bg);background:var(--yel);padding:10px 12px;text-decoration:none;box-shadow:4px 4px 0 var(--pink)}
+.coin:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--pink)}
+
+/* title screen */
+.title{position:relative;text-align:center;padding:90px 24px 110px;
+  background:
+   linear-gradient(to bottom,transparent 55%,rgba(255,79,163,.18)),
+   radial-gradient(circle at 50% 120%,rgba(255,79,163,.35),transparent 55%),
+   var(--bg)}
+/* retro horizon grid */
+.title::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;pointer-events:none;
+  background:
+   repeating-linear-gradient(to right,rgba(63,224,255,.35) 0 2px,transparent 2px 70px),
+   repeating-linear-gradient(to bottom,rgba(63,224,255,.35) 0 2px,transparent 2px 34px);
+  transform:perspective(320px) rotateX(58deg);transform-origin:bottom;opacity:.55;
+  mask-image:linear-gradient(to top,#000 20%,transparent)}
+.title>*{position:relative;z-index:1}
+.player{font-family:var(--px);font-size:13px;color:var(--cyan);margin:0 0 22px}
+.title h1{font-family:var(--px);font-weight:400;font-size:clamp(28px,5.4vw,60px);line-height:1.25;margin:0 0 26px;color:var(--yel);
+  text-shadow:4px 4px 0 var(--pink),8px 8px 0 rgba(0,0,0,.35)}
+.title .lede{max-width:34em;margin:0 auto 38px;color:var(--txt);font-size:19px}
+.start{display:inline-block;font-family:var(--px);font-size:16px;color:var(--txt);text-decoration:none;padding:16px 22px;border:3px solid var(--txt)}
+.start span{animation:blink 1.1s steps(2,start) infinite}
+.start{animation:glow 1.1s steps(2,start) infinite}
+.start:hover{background:var(--txt);color:var(--bg)}
+.start:hover span,.start:hover{animation:none}
+@keyframes blink{to{opacity:.25}}
+@keyframes glow{to{box-shadow:0 0 0 0 transparent}}
+.start{box-shadow:0 0 18px rgba(255,216,77,.5)}
+.sub-cta{display:block;margin-top:18px;font-family:var(--px);font-size:11px;color:var(--dim)}
+.sub-cta a{color:var(--dim)}
+
+/* stats strip */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:3px solid var(--line);background:var(--bg2);margin-top:-48px;position:relative;z-index:2}
+.stat{padding:20px 22px;border-right:3px solid var(--line)}.stat:last-child{border-right:0}
+.stat .k{font-family:var(--px);font-size:10px;color:var(--dim);display:block;margin-bottom:10px}
+.stat .v{font-family:var(--px);font-size:16px;color:var(--grn)}
+.stat .d{display:block;color:var(--dim);font-size:14.5px;margin-top:6px}
+.lives{color:var(--red);letter-spacing:4px}
+
+section{padding:96px 0 20px}
+h2{font-family:var(--px);font-weight:400;font-size:clamp(18px,2.6vw,26px);color:var(--yel);margin:0 0 10px;text-shadow:3px 3px 0 var(--pink)}
+.sec-sub{color:var(--dim);margin:0 0 34px}
+
+/* game select: arcade cabinets */
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cab{background:var(--panel);border:3px solid var(--line);display:flex;flex-direction:column;transition:transform .12s,border-color .12s,box-shadow .12s}
+.cab:hover{transform:translate(-3px,-3px);border-color:var(--cyan);box-shadow:6px 6px 0 var(--cyan)}
+.cab.feat{grid-column:1/-1;border-color:var(--yel)}
+.cab.feat:hover{box-shadow:6px 6px 0 var(--yel)}
+.screen{height:120px;display:grid;place-items:center;position:relative;overflow:hidden;border-bottom:3px solid var(--line)}
+.screen svg{width:64px;height:64px;image-rendering:pixelated;position:relative}
+.s1{background:radial-gradient(circle,rgba(255,90,90,.45),transparent 65%),#2A1238}
+.s2{background:radial-gradient(circle,rgba(63,224,255,.4),transparent 65%),#132842}
+.s3{background:radial-gradient(circle,rgba(87,242,135,.38),transparent 65%),#13321F}
+.s4{background:radial-gradient(circle,rgba(255,216,77,.38),transparent 65%),#2E2812}
+.cab.feat .screen{height:150px}
+.tag{position:absolute;top:10px;left:10px;font-family:var(--px);font-size:9px;padding:6px 8px;background:var(--bg);color:var(--grn);border:2px solid currentColor}
+.tag.team{color:var(--cyan)}.tag.done{color:var(--dim)}
+.cab .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cab h3{font-family:var(--px);font-weight:400;font-size:15px;color:var(--txt);margin:0;line-height:1.5}
+.cab.feat h3{font-size:22px;color:var(--yel)}
+.cab p{margin:0;color:var(--dim);flex:1}
+.modes{display:flex;flex-wrap:wrap;gap:8px}
+.modes span{font-size:13px;border:2px solid var(--line);padding:3px 9px;color:var(--txt)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.play{font-family:var(--px);font-size:11px;text-decoration:none;padding:12px 14px;background:var(--grn);color:var(--bg);box-shadow:4px 4px 0 #1E8F4B}
+.play:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #1E8F4B}
+.ghost{font-family:var(--px);font-size:11px;text-decoration:none;padding:12px 14px;color:var(--txt);border:3px solid var(--line)}
+.ghost:hover{border-color:var(--txt)}
+
+/* high scores */
+.scores{border:3px solid var(--line);background:var(--bg2);padding:26px 26px 18px}
+.row{display:grid;grid-template-columns:60px 1fr auto;gap:18px;align-items:baseline;padding:14px 0;border-bottom:2px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.rank{font-family:var(--px);font-size:14px;color:var(--pink)}
+.row b{font-family:var(--px);font-weight:400;font-size:13px;color:var(--txt);display:block;margin-bottom:6px}
+.row .what{color:var(--dim);font-size:15.5px}
+.score{font-family:var(--px);font-size:12px;color:var(--yel);white-space:nowrap}
+
+/* continue */
+.cont{margin:96px 0 0;text-align:center;border:3px solid var(--yel);padding:46px 24px;background:var(--bg2);box-shadow:8px 8px 0 var(--pink)}
+.cont h2{font-size:clamp(20px,3vw,30px)}
+.count{font-family:var(--px);font-size:46px;color:var(--txt);margin:8px 0 22px}
+.cont p{color:var(--dim);margin:0 0 24px}
+.cont .btns{justify-content:center}
+footer{padding:46px 24px 60px;text-align:center;color:var(--dim);font-size:14px}
+footer a{color:var(--dim);margin:0 8px}
+.credits{font-family:var(--px);font-size:9px;margin-top:16px;color:var(--line)}
+
+@media(max-width:820px){
+  .games{grid-template-columns:1fr}.cab.feat{grid-column:auto}
+  .stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:3px solid var(--line)}.stat:last-child{border-bottom:0}
+  .hud nav{display:none}
+  .row{grid-template-columns:44px 1fr}.score{grid-column:2}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.start span,.start{animation:none}.cab,.play,.coin{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hud"><div class="wrap">
+  <a class="p1" href="#top">P1 · MOHAMAD</a>
+  <nav aria-label="Sections"><a href="#games">Games</a><a href="#scores">High scores</a></nav>
+  <a class="coin" href="#continue">Insert coin</a>
+</div></header>
+
+<main id="main">
+<section class="title" id="top" style="padding-top:90px">
+  <p class="player">Player 1 has entered the game</p>
+  <h1>Mohamad<br>Hammoudeh</h1>
+  <p class="lede">I keep people's tech working, and I'm leveling up into security. IT support by day, building my own tools by night, with a BS in IT from NJIT (December 2026).</p>
+  <a class="start" href="#games"><span>Press start</span></a>
+  <span class="sub-cta">or <a href="#continue">skip to contact</a></span>
+</section>
+
+<div class="wrap">
+  <div class="stats" aria-label="Player stats">
+    <div class="stat"><span class="k">Class</span><span class="v">IT Support</span><span class="d">Next unlock: security analyst</span></div>
+    <div class="stat"><span class="k">Experience</span><span class="v">2+ years</span><span class="d">Real users, real tickets</span></div>
+    <div class="stat"><span class="k">Status</span><span class="v">Open to work</span><span class="d">Looking for a team</span></div>
+  </div>
+</div>
+
+<section id="games"><div class="wrap">
+  <h2>Select your game</h2>
+  <p class="sec-sub">Every one of these is playable. Pick one.</p>
+  <div class="games">
+    <article class="cab feat">
+      <div class="screen s1"><span class="tag">Live</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#FF5A5A" d="M3 2h10v1H3zM2 3h1v7H2zM13 3h1v7h-1zM3 10h2v1H3zM11 10h2v1h-2zM5 11h2v1H5zM9 11h2v1H9zM7 12h2v1H7z"/><path fill="#FFD84D" d="M5 5h2v2H5zM9 5h2v2H9z"/><path fill="#EDEAFF" d="M6 8h4v1H6z"/></svg></div>
+      <div class="body">
+        <h3>Unmask</h3>
+        <p>Paste a suspicious email, text or file. See every red flag, explained in plain English.</p>
+        <div class="modes"><span>Phish Check</span><span>Prompt X-Ray</span><span>Safe Browsing + VirusTotal</span></div>
+        <div class="btns"><a class="play" href="https://unmask-28yo.onrender.com">Play</a><a class="ghost" href="https://github.com/mohammedhammoudeh8/Unmask">Code</a></div>
+      </div>
+    </article>
+    <article class="cab">
+      <div class="screen s2"><span class="tag">Live</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#3FE0FF" d="M2 3h12v1H2zM2 4h1v7H2zM13 4h1v7h-1zM2 11h12v1H2zM6 12h4v1H6zM4 13h8v1H4z"/><path fill="#EDEAFF" d="M4 6h5v1H4zM4 8h7v1H4z"/></svg></div>
+      <div class="body"><h3>Fix-It Desk</h3><p>An AI help desk you can chat with. It answers from 15 guides I wrote and shows the exact passage.</p>
+        <div class="btns"><a class="play" href="https://fixit.mohammedhammoudeh.duckdns.org">Play</a><a class="ghost" href="fixit.html">Case study</a></div></div>
+    </article>
+    <article class="cab">
+      <div class="screen s3"><span class="tag team">Co-op</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#57F287" d="M4 3h2v2H4zM10 3h2v2h-2zM3 6h4v4H3zM9 6h4v4H9z"/><path fill="#EDEAFF" d="M7 8h2v1H7zM3 11h1v2H3zM6 11h1v2H6zM9 11h1v2H9zM12 11h1v2h-1z"/></svg></div>
+      <div class="body"><h3>Career Pathway Explorer</h3><p>Team project. Type what you enjoy, get IT careers backed by government data. I built the import and matching.</p>
+        <div class="btns"><a class="play" href="https://pathways.fwang-is373.lol/">Play</a><a class="ghost" href="group.html">Case study</a></div></div>
+    </article>
+    <article class="cab">
+      <div class="screen s4"><span class="tag done">Cleared</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#FFD84D" d="M5 2h6v1H5zM4 3h1v4H4zM11 3h1v4h-1zM3 7h10v7H3z"/><path fill="#130F2B" d="M7 9h2v3H7z"/></svg></div>
+      <div class="body"><h3>Locked-down server</h3><p>Key-only SSH, HTTPS, and auto-deploys to test and live sites.</p>
+        <div class="btns"><a class="ghost" href="https://github.com/mohammedhammoudeh8/Gridiron">Code</a></div></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="scores"><div class="wrap">
+  <h2>High scores</h2>
+  <p class="sec-sub">Where I've been putting in the hours.</p>
+  <div class="scores">
+    <div class="row"><span class="rank">1ST</span><div><b>Ameen Pharmacy</b><span class="what">IT support and retail operations. I keep the registers, pharmacy software, printers and staff devices running.</span></div><span class="score">Now playing</span></div>
+    <div class="row"><span class="rank">2ND</span><div><b>NJIT</b><span class="what">BS in Information Technology. Networking, systems, security and web development.</span></div><span class="score">Dec 2026</span></div>
+  </div>
+</div></section>
+
+<div class="wrap" id="continue">
+  <div class="cont">
+    <h2>Continue?</h2>
+    <div class="count" id="count" aria-hidden="true">9</div>
+    <p>Hiring for IT support or security? Let's team up.</p>
+    <div class="btns"><a class="play" href="https://www.linkedin.com/in/mohammedhammoudeh">Message me</a><a class="ghost" href="https://github.com/mohammedhammoudeh8">GitHub</a></div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div>Case studies: <a href="fixit.html">Fix-It Desk</a><a href="group.html">Career Pathway Explorer</a><a href="career.html">Career research</a><a href="final.html">IS373 final</a></div>
+  <div class="credits">© 2026 Mohamad Hammoudeh · Thanks for playing</div>
+</footer>
+<script>
+/* "Continue?" counts down once when it scrolls into view, then rests on the buttons */
+(function(){
+  const c=document.getElementById('count');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let started=false;
+  new IntersectionObserver(e=>{if(started||!e[0].isIntersecting)return;started=true;let n=9;
+    const t=setInterval(()=>{n--;c.textContent=n;if(n<=0){clearInterval(t);c.textContent='Ready?'}},700)},{threshold:.6}).observe(c);
+})();
+</script>
+</body>
+</html>

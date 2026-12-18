@@ -3,244 +3,318 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mohamad Hammoudeh | IT support moving into security</title>
-<meta name="description" content="Mohamad Hammoudeh builds tools that catch phishing and hidden AI attacks. Try Unmask, his free phishing checker.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<title>Mohamad Hammoudeh | IT Support and Security</title>
+<meta name="description" content="Mohamad Hammoudeh: IT support specialist moving into security. Projects, skills and contact.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='15' fill='%23fff' text-anchor='middle'%3EMH%3C/text%3E%3C/svg%3E">
 <style>
-:root{--ink:#0F2A44;--mist:#E8EEF3;--sheet:#FFFFFF;--rule:#C9D5DF;--soft:#566B7F;--flag:#FFD84D;--alarm:#C2362B;--link:#1B5FBF}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--mist);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif}
-a{color:var(--link)}
-a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:6px;z-index:10}.skip:focus{left:12px}
+:root{--bg:#000;--card:#0E0E0E;--card2:#161616;--line:#2A2A2A;--txt:#FFF;--dim:#A3A3A3;--mute:#6E6E6E}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--txt);font:17px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:#fff;border-radius:3px}::-webkit-scrollbar-track{background:transparent}
+::selection{background:#fff;color:#000}
+a{color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 14px;z-index:100}.skip:focus{left:12px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.title{text-align:center;font-size:clamp(34px,4.6vw,52px);font-weight:800;letter-spacing:-.02em;margin-bottom:56px}
+.title small{display:block;font-size:16px;font-weight:500;color:var(--dim);letter-spacing:0;margin-top:8px}
 
-nav{position:sticky;top:0;z-index:5;background:rgba(15,42,68,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-nav .name{font-weight:900;color:#fff;text-decoration:none}
-nav .links{display:flex;align-items:center;gap:22px}
-nav .links a{color:#B9C9D8;text-decoration:none;font-weight:500;font-size:15px}
-nav .links a:hover{color:#fff}
-nav .links a.mini{background:var(--flag);color:var(--ink);padding:8px 14px;border-radius:7px;font-weight:700}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.solid{background:rgba(0,0,0,.82);backdrop-filter:blur(10px);border-color:var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px}
+.mark{width:34px;height:34px;border:2px solid #fff;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:900;letter-spacing:-.03em}
+header nav{display:flex;gap:28px}
+header nav a{text-decoration:none;font-weight:500;font-size:16px;color:#E5E5E5;position:relative;padding:4px 0}
+header nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;border-bottom:1px solid #fff;transform:scaleX(0);transform-origin:right;transition:transform .3s}
+header nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.outline{display:inline-block;text-decoration:none;border:2px solid #fff;border-radius:9px;padding:9px 14px;font-weight:600;font-size:16px;transition:background .25s,color .25s;background:none;color:#fff;cursor:pointer;font-family:inherit}
+.outline:hover{background:#fff;color:#000}
+.burger{display:none;background:none;border:0;cursor:pointer;color:#fff;padding:6px}
+.burger svg{width:30px;height:30px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.mnav{position:fixed;inset:0;background:#000;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transform:translateY(-100%);transition:transform .35s ease;visibility:hidden}
+.mnav.open{transform:none;visibility:visible}
+.mnav a{font-size:30px;font-weight:700;text-decoration:none}
+.mnav .x{position:absolute;top:18px;right:22px}
 
-.btn{display:inline-block;padding:16px 28px;border-radius:9px;font-weight:700;text-decoration:none;font-size:18px}
-.btn.go{background:var(--ink);color:#fff;box-shadow:0 0 0 0 var(--flag);transition:box-shadow .2s}
-.btn.go:hover{box-shadow:0 0 0 6px var(--flag)}
-.btn.plain{color:var(--ink);border:1.5px solid var(--ink)}
+/* hero */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:110px 24px 60px;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 40%,rgba(255,255,255,.07),transparent 70%);pointer-events:none}
+.bigname{width:min(1100px,100%);height:auto;margin-bottom:clamp(4px,1.2vw,18px);display:block;margin-left:auto;margin-right:auto}
+.bigname text{font-family:inherit;font-weight:900;font-size:215px;letter-spacing:-6px;fill:transparent;stroke:#fff;stroke-width:2;stroke-dasharray:0 100%;animation:draw 6s ease-in-out infinite alternate}
+@keyframes draw{0%{stroke-dasharray:0 100%;stroke-width:0;fill:rgba(255,255,255,0)}70%{stroke-width:2.5;fill:rgba(255,255,255,0)}100%{stroke-dasharray:100% 0;stroke-width:1;fill:rgba(255,255,255,.08)}}
+.hero h1{font-size:clamp(26px,3.6vw,42px);font-weight:500;line-height:1.3;letter-spacing:-.015em;max-width:820px;margin:0 auto}
+.hero h1 mark{background:#fff;color:#000;font-weight:800;padding:0 10px;border-radius:9px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero .sub{color:var(--dim);margin:20px auto 0;max-width:560px}
+/* pressable 3D button */
+.press{display:inline-block;margin-top:40px;text-decoration:none;padding-bottom:8px}
+.press span{display:block;padding:16px 34px;border:2px solid #fff;border-radius:12px;background:#000;font-weight:700;font-size:19px;box-shadow:0 8px 0 0 #fff;transition:transform .12s,box-shadow .12s}
+.press:hover span{transform:translateY(3px);box-shadow:0 5px 0 0 #fff}
+.press:active span{transform:translateY(8px);box-shadow:0 0 0 0 #fff}
+.press-note{display:block;margin-top:14px;font-size:14px;color:var(--mute)}
+.scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:24px;height:38px;border:2px solid #555;border-radius:12px}
+.scrollcue::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.6s infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
 
-.herowrap{background:var(--ink) radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px) 0 0/22px 22px;color:#fff;position:relative;overflow:hidden}
-.herowrap::after{content:"";position:absolute;right:-10%;top:-20%;width:60%;height:140%;background:radial-gradient(closest-side,rgba(255,216,77,.16),transparent);pointer-events:none}
-.hero{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;min-height:calc(100vh - 64px);padding:40px 24px 60px}
-.hero h1{font-weight:900;font-size:clamp(44px,6.4vw,82px);line-height:.98;letter-spacing:-.04em;margin:0 0 20px}
-.hero .lede{font-size:20px;color:#B9C9D8;margin:0 0 32px;max-width:26em}
-.cta{display:flex;gap:14px;flex-wrap:wrap}
-.hero .btn.go{background:var(--flag);color:var(--ink)}
-.hero .btn.go:hover{box-shadow:0 0 0 6px rgba(255,216,77,.3)}
-.hero .btn.plain{color:#fff;border-color:rgba(255,255,255,.7)}
+section{padding:110px 0}
 
-.mail{position:relative;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:22px 24px 28px;
-  box-shadow:0 40px 80px -30px rgba(0,0,0,.65);font-size:15px;transform:rotate(1.2deg);color:var(--ink)}
-.mail .hdr{border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:14px;color:var(--soft)}
-.mail .hdr b{color:var(--ink);font-weight:500}
-.mail .subj{font-weight:700;color:var(--ink);font-size:17px;margin-top:6px}
-.mail p{margin:0 0 10px;font-family:"IBM Plex Serif",Georgia,serif}
+/* about */
+.about{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center}
+.photo{background:var(--card2);border-radius:20px;aspect-ratio:4/5;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid var(--line)}
+.photo .mono{font-size:clamp(90px,12vw,170px);font-weight:900;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px #fff}
+.photo .chip{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:8px;background:#000;border:1px solid var(--line);padding:7px 12px;border-radius:99px;font-size:14px;font-weight:600}
+.photo .chip i{width:8px;height:8px;border-radius:50%;background:#3DDC84;box-shadow:0 0 10px #3DDC84}
+.about h3{font-size:clamp(36px,4.4vw,54px);font-weight:800;letter-spacing:-.025em;line-height:1.05}
+.role{display:inline-block;background:#fff;color:#000;font-weight:700;font-size:clamp(18px,2vw,24px);padding:4px 12px;border-radius:9px;margin:14px 0 24px}
+.about p{color:#D4D4D4;font-size:18px;margin-bottom:16px;max-width:38em}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.fact{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.fact b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.fact span{color:var(--dim);font-size:14.5px}
 
-.note{display:block;font:italic 13.5px/1.35 "IBM Plex Serif",Georgia,serif;color:var(--alarm);margin:2px 0 8px}
-.stamp{position:absolute;right:18px;bottom:-22px;background:var(--alarm);color:#fff;font-weight:900;font-size:16px;
-  padding:10px 18px;border-radius:6px;transform:rotate(-4deg);opacity:0;animation:stamp .35s 2.2s cubic-bezier(.2,1.6,.4,1) forwards}
-@keyframes stamp{from{opacity:0;transform:rotate(-4deg) scale(1.6)}to{opacity:1;transform:rotate(-4deg) scale(1)}}
+/* skills */
+.skills{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;max-width:960px;margin:0 auto}
+.skill{border:2px solid #fff;border-radius:12px;height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;filter:grayscale(1);opacity:.85;transition:color .2s,transform .2s,opacity .2s,border-color .2s}
+.skill svg{width:38px;height:38px}
+.skill span{font-size:13.5px;font-weight:600;text-align:center;line-height:1.2;padding:0 6px;color:#E5E5E5}
+.skill:hover{color:var(--c);filter:none;opacity:1;transform:scale(1.04);border-color:var(--c)}
 
-.facts{display:grid;grid-template-columns:repeat(2,1fr);border-bottom:1px solid var(--rule)}
-.facts div{border-top:4px solid var(--flag)}
-.facts div+div{border-left:1px solid var(--rule);padding-left:28px}
-.facts div{padding:22px 0}
-.facts b{display:block;font-size:40px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
-.facts span{color:var(--soft);font-size:15px}
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{border:2px solid #fff;border-radius:16px;padding:16px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 10px 0 0 #fff}
+.cover{border-radius:10px;height:210px;background:var(--card2);display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid var(--line)}
+.cover::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#2c2c2c 1px,transparent 1.2px);background-size:16px 16px}
+.cover svg{width:74px;height:74px;position:relative;stroke:#fff;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.cover .st{position:absolute;top:12px;right:12px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:#fff;color:#000}
+.cover .st.alt{background:#000;color:#fff;border:1px solid #fff}
+.card h4{font-size:27px;font-weight:800;letter-spacing:-.02em;margin:18px 4px 6px}
+.card p{color:#C7C7C7;margin:0 4px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 4px 0}
+.tags span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--dim)}
+.actions{display:flex;justify-content:space-between;gap:10px;margin:18px 4px 4px}
+.actions a{flex:1;text-align:center;text-decoration:none;border:2px solid #fff;border-radius:11px;padding:11px;font-weight:700;transition:background .25s,color .25s}
+.actions a:hover,.actions a.solid{background:#fff;color:#000}
+.actions a.solid:hover{background:#000;color:#fff}
 
-section{padding:80px 0}
-h2{font-weight:900;font-size:clamp(32px,4vw,48px);letter-spacing:-.03em;line-height:1.05;margin:0 0 28px}
+/* experience */
+.timeline{max-width:820px;margin:0 auto;border-left:2px solid #fff;padding-left:34px;display:grid;gap:40px}
+.job{position:relative}
+.job::before{content:"";position:absolute;left:-44px;top:6px;width:16px;height:16px;border-radius:50%;background:#000;border:2px solid #fff}
+.job.now::before{background:#fff}
+.job .when{font-size:14px;color:var(--dim);font-weight:600}
+.job h4{font-size:24px;font-weight:800;margin:2px 0 6px}
+.job p{color:#C7C7C7}
 
-.feature{background:var(--sheet);color:var(--ink);border:1px solid var(--rule);box-shadow:0 30px 60px -40px rgba(15,42,68,.5);border-radius:16px;padding:48px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
-.feature h3{font-size:clamp(40px,5vw,60px);font-weight:900;letter-spacing:-.04em;line-height:1;margin:0 0 14px}
-.feature p{color:var(--soft);font-size:19px;margin:0 0 26px;max-width:26em}
-.feature .btn.go{background:var(--ink);color:#fff}
-.feature .btn.go:hover{box-shadow:0 0 0 6px var(--flag)}
-.feature .btn.plain{border-color:var(--ink);color:var(--ink)}
-.chips{display:flex;flex-direction:column;gap:12px}
-.chip{background:var(--mist);border-left:4px solid var(--alarm);border-radius:10px;padding:16px 18px}
-.chip b{display:block;font-size:18px}.chip span{color:var(--soft);font-size:15px}
+/* contact */
+.contact{border:2px solid #fff;border-radius:22px;padding:64px 32px;text-align:center;max-width:900px;margin:0 auto;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.1),transparent 60%);pointer-events:none}
+.contact h3{font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.15;position:relative}
+.contact p{color:var(--dim);margin:14px auto 34px;max-width:32em;position:relative}
+.contact .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative}
+.contact .press{margin-top:0}
 
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
-.tile{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);transition:border-color .15s}
-.tile:hover{border-color:var(--ink);transform:translateY(-3px);box-shadow:0 18px 30px -22px rgba(15,42,68,.6)}
-.tile{transition:transform .15s,box-shadow .15s,border-color .15s}
-.ico{width:46px;height:46px;border-radius:11px;display:grid;place-items:center;margin-bottom:6px}
-.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.i1{background:#FFF1B8;color:#7A5B00}.i2{background:#DCE9FB;color:var(--link)}.i3{background:#FBE0DD;color:var(--alarm)}
-@media(prefers-reduced-motion:reduce){.tile:hover{transform:none}}
-.tile h3{margin:0;font-size:21px;letter-spacing:-.01em}
-.tile p{margin:0;color:var(--soft);font-size:15.5px;flex:1}
-.tile .open{font-weight:700;color:var(--link)}
+/* footer */
+footer{border-top:1px solid var(--line);padding:64px 0 40px;margin-top:40px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.fabout p{color:var(--dim);margin-top:14px;max-width:24em;font-size:15.5px}
+.social{display:flex;gap:10px;margin-top:18px}
+.social a{width:42px;height:42px;border:1px solid var(--line);border-radius:11px;display:grid;place-items:center;transition:border-color .2s,background .2s}
+.social a:hover{border-color:#fff;background:#111}
+.social svg{width:19px;height:19px;fill:#fff}
+footer h5{font-size:16px;font-weight:700;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:9px}
+footer ul a{color:var(--dim);text-decoration:none;font-size:15.5px}
+footer ul a:hover{color:#fff}
+.copy{border-top:1px solid var(--line);margin-top:48px;padding-top:22px;color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
-.timeline{list-style:none;margin:0;padding:0;border-left:3px solid var(--ink)}
-.timeline li{position:relative;padding:0 0 30px 28px}.timeline li:last-child{padding-bottom:0}
-.timeline li::before{content:"";position:absolute;left:-10px;top:5px;width:17px;height:17px;border-radius:50%;background:var(--mist);border:3px solid var(--ink)}
-.timeline li.now::before{background:var(--flag)}
-.timeline h3{margin:0;font-size:22px}.timeline .when{color:var(--soft);font-size:15px}.timeline p{margin:6px 0 0;max-width:40em}
-.contact{background:var(--flag);border-radius:16px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-.contact h2{margin:0}
-footer{padding:30px 24px 50px;color:var(--soft);font-size:14px;display:flex;gap:18px;flex-wrap:wrap}
-footer a{color:var(--soft)}
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(26px) scale(.98);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0ms)}
+.reveal.in{opacity:1;transform:none}
+.skill.reveal.in{opacity:.85}
+.skill.reveal.in:hover{opacity:1;transform:scale(1.04)}
 
-@media(max-width:900px){
-  .hero{grid-template-columns:1fr;min-height:0;gap:44px;padding-top:36px}
-  .mail{transform:none}
-  .feature{grid-template-columns:1fr;padding:32px}
-  .tiles{grid-template-columns:1fr}
-  .contact{padding:32px}
+@media(max-width:1024px){
+  header nav,header .outline.hdr{display:none}.burger{display:block}
+  .skills{grid-template-columns:repeat(4,1fr)}
+  .fgrid{grid-template-columns:1fr 1fr}
 }
-@media(max-width:600px){
-  nav .links a:not(.mini){display:none}
-  .facts{grid-template-columns:1fr}.facts div{padding:14px 0;border-bottom:1px solid var(--rule)}.facts div:last-child{border:0}
-  section{padding:56px 0}
-  .btn{width:100%;text-align:center}
+@media(max-width:820px){
+  .wrap{padding:0 20px}
+  .about{grid-template-columns:1fr;gap:32px}.photo{aspect-ratio:4/3}
+  .projects{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .skills{grid-template-columns:repeat(3,1fr)}
+  section{padding:80px 0}
 }
+@media(max-width:480px){.fgrid{grid-template-columns:1fr}.contact{padding:44px 20px}}
 @media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .mail.solved .stamp{animation:none;opacity:1}
+  html{scroll-behavior:auto}.bigname text{animation:none;stroke-dasharray:none;fill:rgba(255,255,255,.08)}
+  .reveal{opacity:1;transform:none;transition:none}.scrollcue::after{animation:none}
+  .card,.skill,.press span{transition:none}
 }
-
-
-/* ticket queue */
-.queue{display:grid;gap:16px}
-.ticket{display:grid;grid-template-columns:150px 1fr auto;gap:22px;align-items:center;background:var(--sheet);border:1px solid var(--rule);border-left:6px solid var(--ink);border-radius:12px;padding:22px 26px;transition:transform .15s,box-shadow .15s}
-.ticket:hover{transform:translateY(-2px);box-shadow:0 18px 32px -24px rgba(15,42,68,.6)}
-.ticket.big{border-left-color:var(--alarm);padding:30px 30px}
-.tmeta{display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--soft)}
-.tid{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;color:var(--ink);font-weight:700}
-.status{display:inline-block;width:max-content;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px}
-.s-live{background:#DDF3E6;color:#1E7A4C}.s-team{background:#E1ECF8;color:var(--link)}.s-done{background:#ECEFF3;color:var(--soft)}
-.ticket h3{margin:0 0 4px;font-size:22px;letter-spacing:-.01em}
-.ticket.big h3{font-size:34px;letter-spacing:-.03em}
-.ticket p{margin:0;color:var(--soft)}
-.ticket .by{font-size:13.5px;margin-top:8px;color:var(--soft)}
-.tacts{display:flex;flex-direction:column;gap:8px;align-items:stretch}
-.tacts .btn{padding:11px 18px;font-size:15.5px;text-align:center}
-.feat{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.feat span{font-size:13.5px;background:var(--mist);border-radius:99px;padding:4px 11px;color:var(--ink)}
-@media(max-width:820px){.ticket{grid-template-columns:1fr;gap:12px}.tmeta{flex-direction:row;align-items:center;gap:10px}.tacts{flex-direction:row;flex-wrap:wrap}}
-
-/* hero: about-me badge */
-.hello{font-size:20px;color:var(--flag);font-weight:700;margin:0 0 6px}
-.badge-card{background:var(--sheet);color:var(--ink);border-radius:16px;padding:24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.65);transform:rotate(1deg)}
-.bc-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--rule)}
-.avatar{width:58px;height:58px;border-radius:14px;background:var(--ink);color:var(--flag);font-weight:900;font-size:22px;display:grid;place-items:center;letter-spacing:-.02em}
-.bc-name{font-weight:900;font-size:19px;letter-spacing:-.01em}.bc-role{color:var(--soft);font-size:14.5px}
-.online{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#1E7A4C;background:#DDF3E6;padding:5px 11px;border-radius:99px}
-.online i{width:8px;height:8px;border-radius:50%;background:#1E9A5C;box-shadow:0 0 0 0 rgba(30,154,92,.5);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(30,154,92,0)}100%{box-shadow:0 0 0 0 rgba(30,154,92,0)}}
-.bc-rows{margin:14px 0;display:grid;gap:12px}
-.bc-rows div{display:grid;grid-template-columns:110px 1fr;gap:12px}
-.bc-rows dt{color:var(--soft);font-size:14px}.bc-rows dd{margin:0;font-size:15px;font-weight:500}
-.bc-skills{display:flex;flex-wrap:wrap;gap:7px;padding-top:14px;border-top:1px solid var(--rule)}
-.bc-skills span{font-size:13px;background:var(--mist);border-radius:99px;padding:4px 11px}
-@media(max-width:900px){.badge-card{transform:none}}
-@media(max-width:480px){.bc-rows div{grid-template-columns:1fr;gap:2px}.online{margin-left:0}}
-@media(prefers-reduced-motion:reduce){.online i{animation:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav><div class="wrap"><a class="name" href="#top">Mohamad Hammoudeh</a>
-<div class="links"><a href="#projects">Projects</a><a href="#experience">Experience</a><a class="mini" href="#contact">Get in touch</a></div></div></nav>
-
-<main id="main">
-<div class="herowrap"><header class="hero wrap" id="top">
-  <div>
-    <p class="hello">Hi, I'm</p>
-    <h1>Mohamad Hammoudeh.</h1>
-    <p class="lede">I keep people's tech working, and I'm moving into security. IT support by day, building my own tools by night, with a BS in IT from NJIT (December 2026).</p>
-    <div class="cta">
-      <a class="btn go" href="#projects">See my work</a>
-      <a class="btn plain" href="#contact">Get in touch</a>
-    </div>
-  </div>
-
-  <aside class="badge-card" aria-label="About Mohamad at a glance">
-    <div class="bc-top">
-      <div class="avatar" aria-hidden="true">MH</div>
-      <div><div class="bc-name">Mohamad Hammoudeh</div><div class="bc-role">IT Support · aspiring SOC analyst</div></div>
-      <span class="online"><i></i>Open to work</span>
-    </div>
-    <dl class="bc-rows">
-      <div><dt>Right now</dt><dd>IT support and retail operations at Ameen Pharmacy</dd></div>
-      <div><dt>Education</dt><dd>BS in Information Technology, NJIT, December 2026</dd></div>
-      <div><dt>Looking for</dt><dd>Help desk, IT support and security operations roles</dd></div>
-    </dl>
-    <div class="bc-skills">
-      <span>Troubleshooting</span><span>Windows + Microsoft 365</span><span>Networking</span>
-      <span>Linux</span><span>Docker</span><span>Python</span><span>Security basics</span>
-    </div>
-  </aside>
-</header></div>
-
-<div class="wrap">
-  <div class="facts">
-    <div><b>2+ years</b><span>IT support</span></div>
-    <div><b>BS in IT</b><span>NJIT, December 2026</span></div>
-  </div>
+<header id="hdr"><div class="wrap">
+  <a class="brand" href="#top"><span class="mark">MH</span>Mohamad</a>
+  <nav aria-label="Main"><a href="#top">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+  <a class="outline hdr" href="#contact">Get in touch</a>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+</div></header>
+<div class="mnav" id="mnav" aria-hidden="true">
+  <button class="burger x" id="mclose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <a href="#top">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
 </div>
 
+<main id="main">
+<section class="hero" id="top">
+  <div>
+    <svg class="bigname reveal" viewBox="0 0 1500 330" role="img" aria-label="Mohamad"><text x="50%" y="74%" text-anchor="middle">MOHAMAD</text></svg>
+    <h1 class="reveal" style="--d:150ms">Keeping people's tech running, and <mark>securing it</mark> next.</h1>
+    <p class="sub reveal" style="--d:250ms">IT support specialist moving into security. BS in IT from NJIT, December 2026.</p>
+    <a class="press reveal" style="--d:350ms" href="https://fixit.mohammedhammoudeh.duckdns.org"><span>Show my work</span></a>
+    <span class="press-note reveal" style="--d:400ms">Opens Fix-It Desk, my AI help desk you can chat with</span>
+  </div>
+  <span class="scrollcue" aria-hidden="true"></span>
+</section>
+
+<section id="about"><div class="wrap">
+  <h2 class="title reveal">About me</h2>
+  <div class="about">
+    <div class="photo reveal"><span class="mono" aria-hidden="true">MH</span><span class="chip"><i></i>Open to work</span></div>
+    <div class="reveal" style="--d:150ms">
+      <h3>Mohamad Hammoudeh</h3>
+      <span class="role">IT Support → Security</span>
+      <p>I'm the person coworkers come to when the register freezes, the printer drops off the network, or an account gets locked. I've been doing IT support for over two years, and right now I keep the systems running at Ameen Pharmacy.</p>
+      <p>I'm graduating from NJIT with a BS in Information Technology and moving toward security operations. On my own time I build tools that solve real problems, like an AI help desk and a phishing checker, and I host them on a server I set up and locked down myself.</p>
+      <div class="facts">
+        <div class="fact"><b>2+ yrs</b><span>IT support</span></div>
+        <div class="fact"><b>BS IT</b><span>NJIT, Dec 2026</span></div>
+        <div class="fact"><b>4</b><span>live projects</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2 class="title reveal">Skills<small>Hover to light them up</small></h2>
+  <ul class="skills">
+      <li class="skill reveal" style="--c:#FFD84D;--d:0ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><span>Troubleshooting</span></li>
+      <li class="skill reveal" style="--c:#3FE0FF;--d:40ms"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/></g></svg><span>Networking</span></li>
+      <li class="skill reveal" style="--c:#00A4EF;--d:80ms"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6" cy="6.5" r=".6" fill="currentColor"/><circle cx="8.3" cy="6.5" r=".6" fill="currentColor"/></g></svg><span>Windows + M365</span></li>
+      <li class="skill reveal" style="--c:#FCC624;--d:120ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"/></svg><span>Linux</span></li>
+      <li class="skill reveal" style="--c:#6172FF;--d:160ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z"/></svg><span>Docker</span></li>
+      <li class="skill reveal" style="--c:#3776AB;--d:200ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></svg><span>Python</span></li>
+      <li class="skill reveal" style="--c:#009688;--d:240ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896"/></svg><span>FastAPI</span></li>
+      <li class="skill reveal" style="--c:#56A5D8;--d:280ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.678.521c-1.032-.92-2.28-.55-3.513.544a8.71 8.71 0 0 0-.547.535c-2.109 2.237-4.066 6.38-4.674 9.544.237.48.422 1.093.544 1.561a13.044 13.044 0 0 1 .164.703s-.019-.071-.096-.296l-.05-.146a1.689 1.689 0 0 0-.033-.08c-.138-.32-.518-.995-.686-1.289-.143.423-.27.818-.376 1.176.484.884.778 2.4.778 2.4s-.025-.099-.147-.442c-.107-.303-.644-1.244-.772-1.464-.217.804-.304 1.346-.226 1.478.152.256.296.698.422 1.186.286 1.1.485 2.44.485 2.44l.017.224a22.41 22.41 0 0 0 .056 2.748c.095 1.146.273 2.13.5 2.657l.155-.084c-.334-1.038-.47-2.399-.41-3.967.09-2.398.642-5.29 1.661-8.304 1.723-4.55 4.113-8.201 6.3-9.945-1.993 1.8-4.692 7.63-5.5 9.788-.904 2.416-1.545 4.684-1.931 6.857.666-2.037 2.821-2.912 2.821-2.912s1.057-1.304 2.292-3.166c-.74.169-1.955.458-2.362.629-.6.251-.762.337-.762.337s1.945-1.184 3.613-1.72C21.695 7.9 24.195 2.767 21.678.521m-18.573.543A1.842 1.842 0 0 0 1.27 2.9v16.608a1.84 1.84 0 0 0 1.835 1.834h9.418a22.953 22.953 0 0 1-.052-2.707c-.006-.062-.011-.141-.016-.2a27.01 27.01 0 0 0-.473-2.378c-.121-.47-.275-.898-.369-1.057-.116-.197-.098-.31-.097-.432 0-.12.015-.245.037-.386a9.98 9.98 0 0 1 .234-1.045l.217-.028c-.017-.035-.014-.065-.031-.097l-.041-.381a32.8 32.8 0 0 1 .382-1.194l.2-.019c-.008-.016-.01-.038-.018-.053l-.043-.316c.63-3.28 2.587-7.443 4.8-9.791.066-.069.133-.128.198-.194Z"/></svg><span>SQLite</span></li>
+      <li class="skill reveal" style="--c:#F03C2E;--d:320ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"/></svg><span>Git</span></li>
+      <li class="skill reveal" style="--c:#2088FF;--d:360ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></svg><span>GitHub Actions</span></li>
+      <li class="skill reveal" style="--c:#0080FF;--d:400ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 0C5.408-.02.005 5.37.005 11.992h4.638c0-4.923 4.882-8.731 10.064-6.855a6.95 6.95 0 014.147 4.148c1.889 5.177-1.924 10.055-6.84 10.064v-4.61H7.391v4.623h4.61V24c7.86 0 13.967-7.588 11.397-15.83-1.115-3.59-3.985-6.446-7.575-7.575A12.8 12.8 0 0012.039 0zM7.39 19.362H3.828v3.564H7.39zm-3.563 0v-2.978H.85v2.978z"/></svg><span>DigitalOcean</span></li>
+      <li class="skill reveal" style="--c:#1679A7;--d:440ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m2.95 0c-1.62 0-2.95 1.32-2.95 2.95v18.1c0 1.63 1.32 2.95 2.95 2.95h18.1c1.62 0 2.95-1.32 2.95-2.95v-18.1c-.00024-1.63-1.32-2.95-2.95-2.95zm0 1.09h18.1c1.04 0 1.85.818 1.85 1.86v14h-5.27c-.335-.796-2.57-6.47.283-10.9a.516.517 0 0 0-.443-.794c-5.24.0827-8.2 3.19-9.74 6.21-1.35 2.64-1.63 4.91-1.69 5.53h-4.95v-14c0-1.04.817-1.86 1.85-1.86zm13.6 5.24c-2.62 5.24.248 11.4.248 11.4a.516.517 0 0 0 .469.301h5.62v3.05c0 1.04-.817 1.86-1.85 1.86h-18.1c-1.04 0-1.85-.818-1.85-1.86v-3.05h5.39a.516.517 0 0 0 .514-.477s.226-2.8 1.66-5.62c1.34-2.62 3.67-5.17 7.91-5.57z"/></svg><span>Wireshark</span></li>
+  </ul>
+</div></section>
+
 <section id="projects"><div class="wrap">
-  <h2>My ticket queue</h2>
-  <div class="queue">
-    <article class="ticket big">
-      <div class="tmeta"><span class="tid">#SEC-001</span><span class="status s-live">Live</span><span>Priority: high</span></div>
-      <div><h3>Unmask</h3><p>Paste a suspicious email, text or file. See every red flag, explained in plain English.</p>
-        <div class="feat"><span>Phish Check</span><span>Prompt X-Ray</span><span>Safe Browsing + VirusTotal</span></div></div>
-      <div class="tacts"><a class="btn go" href="https://unmask-28yo.onrender.com">Try it now</a><a class="btn plain" href="https://github.com/mohammedhammoudeh8/Unmask">See the code</a></div>
+  <h2 class="title reveal">Projects</h2>
+  <div class="projects">
+    <article class="card reveal">
+      <div class="cover"><span class="st">Live</span><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></div>
+      <h4>Fix-It Desk</h4>
+      <p>An AI help desk you can chat with. It answers from 15 troubleshooting guides I wrote, links the exact passage it used, and drafts an IT ticket when nothing works.</p>
+      <div class="tags"><span>RAG</span><span>FastAPI</span><span>BM25 search</span><span>Docker</span></div>
+      <div class="actions"><a href="https://github.com/mohammedhammoudeh8/is373-fixit-rag">Code</a><a class="solid" href="https://fixit.mohammedhammoudeh.duckdns.org">Live</a></div>
     </article>
-    <article class="ticket">
-      <div class="tmeta"><span class="tid">#HD-014</span><span class="status s-live">Live</span></div>
-      <div><h3>Fix-It Desk</h3><p>An AI help desk you can chat with. It answers from 15 guides I wrote and shows the exact passage.</p></div>
-      <div class="tacts"><a class="btn go" href="https://fixit.mohammedhammoudeh.duckdns.org">Try it</a><a class="btn plain" href="fixit.html">Case study</a></div>
+    <article class="card reveal" style="--d:100ms">
+      <div class="cover"><span class="st">Live</span><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h4>Unmask</h4>
+      <p>Paste a suspicious email, text or file and see every red flag explained in plain English. Also scans files for hidden instructions aimed at AI tools.</p>
+      <div class="tags"><span>Phishing analysis</span><span>VirusTotal</span><span>PostgreSQL</span></div>
+      <div class="actions"><a href="https://github.com/mohammedhammoudeh8/Unmask">Code</a><a class="solid" href="https://unmask-28yo.onrender.com">Live</a></div>
     </article>
-    <article class="ticket">
-      <div class="tmeta"><span class="tid">#TEAM-006</span><span class="status s-team">Team project</span></div>
-      <div><h3>Career Pathway Explorer</h3><p>Type what you enjoy, get IT careers backed by government data. I built the import and matching.</p></div>
-      <div class="tacts"><a class="btn go" href="https://pathways.fwang-is373.lol/">Try it</a><a class="btn plain" href="group.html">Case study</a></div>
+    <article class="card reveal">
+      <div class="cover"><span class="st alt">Team project</span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
+      <h4>Career Pathway Explorer</h4>
+      <p>New IT students type what they enjoy and get matching careers, with every pay figure cited to government data. I built the import, matching and first deployment.</p>
+      <div class="tags"><span>Search</span><span>Python</span><span>Peer review workflow</span></div>
+      <div class="actions"><a href="group.html">Case study</a><a class="solid" href="https://pathways.fwang-is373.lol/">Live</a></div>
     </article>
-    <article class="ticket">
-      <div class="tmeta"><span class="tid">#OPS-002</span><span class="status s-done">Resolved</span></div>
-      <div><h3>Locked-down server</h3><p>Key-only SSH, HTTPS, and auto-deploys to test and live sites.</p></div>
-      <div class="tacts"><a class="btn plain" href="https://github.com/mohammedhammoudeh8/Gridiron">See the code</a></div>
+    <article class="card reveal" style="--d:100ms">
+      <div class="cover"><span class="st alt">Done</span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M12 15v2"/></svg></div>
+      <h4>Locked-down server</h4>
+      <p>A cloud server with key-only SSH, root login disabled, HTTPS through Traefik, and GitHub Actions that test and deploy to separate test and live sites.</p>
+      <div class="tags"><span>Linux</span><span>SSH hardening</span><span>CI/CD</span></div>
+      <div class="actions"><a href="https://github.com/mohammedhammoudeh8/Gridiron">Code</a><a class="solid" href="final.html">Write-up</a></div>
     </article>
   </div>
 </div></section>
 
 <section id="experience"><div class="wrap">
-  <h2>Experience</h2>
-  <ol class="timeline">
-    <li class="now"><h3>Ameen Pharmacy</h3><span class="when">IT support and retail operations · Now</span>
-      <p>I keep the registers, pharmacy software, printers and staff devices running, and help coworkers when tech gets in their way.</p></li>
-    <li><h3>NJIT</h3><span class="when">BS in Information Technology · December 2026</span>
-      <p>Networking, systems, security and web development. My projects here are in the queue above.</p></li>
-  </ol>
+  <h2 class="title reveal">Experience</h2>
+  <div class="timeline">
+    <div class="job now reveal"><span class="when">Now</span><h4>IT Support and Retail Operations, Ameen Pharmacy</h4>
+      <p>I keep the registers, pharmacy software, printers and staff devices running, fix issues on the spot, and help coworkers who aren't technical.</p></div>
+    <div class="job reveal"><span class="when">December 2026</span><h4>BS in Information Technology, NJIT</h4>
+      <p>Networking, systems administration, security and web development, plus the projects above.</p></div>
+  </div>
 </div></section>
 
 <section id="contact"><div class="wrap">
-  <div class="contact">
-    <h2>Need IT support or security help on your team? Open a ticket with me.</h2>
-    <div class="cta">
-      <a class="btn go" href="https://www.linkedin.com/in/mohammedhammoudeh">Message me on LinkedIn</a>
-      <a class="btn plain" href="https://github.com/mohammedhammoudeh8">GitHub</a>
+  <div class="contact reveal">
+    <h3>Need someone who keeps things running?</h3>
+    <p>I'm looking for IT support, help desk and security operations roles. The fastest way to reach me is LinkedIn.</p>
+    <div class="row">
+      <a class="press" href="https://www.linkedin.com/in/mohammedhammoudeh"><span>Message me on LinkedIn</span></a>
+      <a class="outline" style="align-self:center" href="https://github.com/mohammedhammoudeh8">GitHub</a>
     </div>
   </div>
 </div></section>
 </main>
-<footer class="wrap"><span>Case studies:</span><a href="fixit.html">Fix-It Desk</a><a href="group.html">Career Pathway Explorer</a><a href="career.html">Career research</a><a href="final.html">IS373 final</a></footer>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div class="fabout">
+      <a class="brand" href="#top"><span class="mark">MH</span>Mohamad</a>
+      <p>IT support specialist moving into security. I like building things that fix real problems.</p>
+      <div class="social">
+        <a href="https://www.linkedin.com/in/mohammedhammoudeh" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+        <a href="https://github.com/mohammedhammoudeh8" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a>
+      </div>
+    </div>
+    <div><h5>Projects</h5><ul>
+      <li><a href="https://fixit.mohammedhammoudeh.duckdns.org">Fix-It Desk</a></li>
+      <li><a href="https://unmask-28yo.onrender.com">Unmask</a></li>
+      <li><a href="https://pathways.fwang-is373.lol/">Career Pathway Explorer</a></li>
+      <li><a href="https://github.com/mohammedhammoudeh8/Gridiron">Locked-down server</a></li></ul></div>
+    <div><h5>Case studies</h5><ul>
+      <li><a href="fixit.html">Fix-It Desk</a></li>
+      <li><a href="group.html">Career Pathway Explorer</a></li>
+      <li><a href="career.html">Career research</a></li>
+      <li><a href="final.html">IS373 final</a></li></ul></div>
+    <div><h5>Navigation</h5><ul>
+      <li><a href="#top">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li></ul></div>
+  </div>
+  <div class="copy"><span>© 2026 Mohamad Hammoudeh</span><span>Built and hosted by me</span></div>
+</div></footer>
+
+<script>
+(function(){
+  const hdr=document.getElementById('hdr');
+  const onScroll=()=>hdr.classList.toggle('solid',scrollY>30);onScroll();addEventListener('scroll',onScroll,{passive:true});
+  const m=document.getElementById('mnav'),b=document.getElementById('burger');
+  const open=v=>{m.classList.toggle('open',v);m.setAttribute('aria-hidden',!v);b.setAttribute('aria-expanded',v);if(v)document.getElementById('mclose').focus()};
+  b.onclick=()=>open(true);document.getElementById('mclose').onclick=()=>open(false);
+  m.querySelectorAll('a').forEach(a=>a.onclick=()=>open(false));
+  addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+  const els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(e=>e.classList.add('in'));return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  els.forEach(e=>io.observe(e));
+})();
+</script>
 </body>
 </html>
